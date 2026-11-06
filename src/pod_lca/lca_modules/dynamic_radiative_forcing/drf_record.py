@@ -164,10 +164,12 @@ class DynamicRadiativeForcingRecord:
         emissions_data = DataImporter.csv_to_dict(file_path)
         
         # convert temporal emission profile parameter to separate dict for each emission
-        for emission_dict in emissions_data.values():
+        for row_num, emission_dict in emissions_data.items():
             emission_profile = {}
             name = None
             stage = None
+            greenhouse_gas = None
+            qty = 0.0
             for key, value in emission_dict.items():
                 if key == "Greenhouse Gas Type" and value != "":
                     greenhouse_gas = value
@@ -194,6 +196,11 @@ class DynamicRadiativeForcingRecord:
                 else:
                     # Preserve additional parameters so they can be used.
                     emission_profile[key] = value
+
+            if qty != 0.0 and greenhouse_gas is None:
+                raise ValueError(
+                    f"Missing 'Greenhouse Gas Type' in CSV row {row_num} with nonzero quantity."
+                )
 
             emission_dict = {
                 'greenhouse_gas': greenhouse_gas, 
