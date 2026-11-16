@@ -60,6 +60,7 @@ class Material(Product):
         self.waste_rate = None
         self.service_life_category = None
         self.service_life = None
+        self.is_replacement = False
 
         # impact objects
         self.waste_obj = None
@@ -116,6 +117,8 @@ class Material(Product):
             Material to be copied.
         production_year : int
             Year of the emissions from the material.
+        is_replacement : bool
+            Flag to indicate if the material is a replacement material. Default is False.
 
         Returns
         -------
@@ -261,10 +264,10 @@ class Material(Product):
                 log(f"SCTG code not specified for {self.get_name()}. Skipping SCTG setting.", level='Warn')
             else:
                 self.set_sctg_code(int(sctg_code))
-                self.set_transportation()
+                self.set_transportation(life_cycle_stage="A4")
                 for replacement_product in replacement_materials:
                     replacement_product.set_sctg_code(sctg_code)
-                    replacement_product.set_transportation()    
+                    replacement_product.set_transportation(life_cycle_stage="A4")
 
             # set eol material
             eol_material = data_entry['eol material']
@@ -505,11 +508,12 @@ class Material(Product):
 
             if material_end_year < building_end_year:
                 self.replacement_product = Material.copy(self, material_end_year)
-                self.replacement_product.set_name("replacement of " + self.get_name())
+                self.replacement_product.set_name("Replacement of " + self.get_name())
                 self.replacement_product.set_life_cycle_stage('B4')
                 self.replacement_product.set_parent(self.get_parent())
                 self.replacement_product.set_service_life(self.get_service_life())
                 self.replacement_product.set_replacement_material()
+                self.is_replacement = True
 
     def set_building(self):
         """Set data from building level."""
