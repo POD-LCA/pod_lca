@@ -528,8 +528,11 @@ class DynamicRadiativeForcingRecord:
         else:
             return self.data_years, data_y
 
-    def get_grouped_data(self, data_category="atmospheric concentration", group_by="greenhouse_gas"):
-        """Get a data series aggregated by greenhouse gas, product, or LCA stage."""
+    def get_grouped_data(self,data_category="atmospheric concentration",group_by="greenhouse_gas",separate_removals=False):
+        """Get a data series aggregated by greenhouse gas, product, or LCA stage.
+        If ``separate_removals`` is true, negative gas quantities are grouped under
+        labels ending in ``" (removal)"`` for greenhouse-gas and LCA-stage groups.
+        """
         valid_groups = {"greenhouse_gas", "product", "lca_stage"}
         if group_by not in valid_groups:
             raise ValueError("Grouping must be 'greenhouse_gas', 'product', or 'lca_stage'.")
@@ -540,21 +543,31 @@ class DynamicRadiativeForcingRecord:
         for emission, emission_data in self._data_by_emission:
             parent = emission.get_parent()
             if group_by == "greenhouse_gas":
-                labels = emission_data[data_category].keys()
+                for gas, values in emission_data[data_category].items():
+                    label = gas
+                    if separate_removals and getattr(emission, gas, 0) < 0:
+                        label += " (removal)"
+                    grouped_data.setdefault(label, zeros(len(self.data_years)))
+                    grouped_data[label] += values
+                continue
             elif group_by == "product":
                 material = parent.get_name() if parent is not None else None
                 labels = [material or "Unspecified material"]
-            else:
+            elif group_by == "lca_stage":
                 stage = parent.get_life_cycle_stage() if parent is not None else None
-                labels = [stage or "Unspecified LCA stage"]
+                stage = stage or "Unspecified LCA stage"
+                for gas, values in emission_data[data_category].items():
+                    label = stage
+                    if separate_removals and getattr(emission, gas, 0) < 0:
+                        label += " (removal)"
+                    grouped_data.setdefault(label, zeros(len(self.data_years)))
+                    grouped_data[label] += values
+                continue
 
             for label in labels:
-                if group_by == "greenhouse_gas":
-                    values = emission_data[data_category][label]
-                else:
-                    values = zeros(len(self.data_years))
-                    for series in emission_data[data_category].values():
-                        values += series
+                values = zeros(len(self.data_years))
+                for series in emission_data[data_category].values():
+                    values += series
                 grouped_data.setdefault(label, zeros(len(self.data_years)))
                 grouped_data[label] += values
 
@@ -669,7 +682,7 @@ class DynamicRadiativeForcingRecord:
     # ========================
     # Plot
     # ========================
-    def plot(self, to_plot="atmospheric concentration", plot_type="lineplot", plot_time_step=10, colors=None, group_by="greenhouse_gas"):
+    def plot(self, to_plot="atmospheric concentration", plot_type="lineplot", plot_time_step=10, colors=None, group_by="greenhouse_gas", legend_kwargs=None):
         """Plot the dynamic radiative forcing record.
 
         Parameters
@@ -684,6 +697,8 @@ class DynamicRadiativeForcingRecord:
             Colors of each line or stack.
         group_by : {'greenhouse_gas', 'product', 'lca_stage'}
             Grouping used for line or stack labels and colors.
+        legend_kwargs : dict, optional
+            Keyword arguments passed to the plot legend.
 
         Raises
         ------
@@ -718,16 +733,26 @@ class DynamicRadiativeForcingRecord:
             graph.draw(self.get_grouped_data(to_plot, group_by), title, "Year", y_label, colors)
         elif plot_type == "stackplot":
             graph = Stackplot.from_plotter(MatplotlibPlotter)
-            grouped_data = self.get_grouped_data(to_plot, group_by)
+            grouped_data = self.get_grouped_data(
+                to_plot,
+                group_by,
+                separate_removals=group_by in {"greenhouse_gas", "lca_stage"},
+            )
             grouped_values = {label: [value for _, value in series] for label, series in grouped_data.items()}
             graph.draw(self.data_years, grouped_values, title, "Year", y_label, colors)
         else:
             raise ValueError("Plot type is not recognized.")
 
+        if legend_kwargs is not None:
+            graph.get_plot().set_legend(**legend_kwargs)
+
         x_start = self.get_start_year()
         x_end = x_start + self.get_time_horizon()
         graph.get_plot().set_xlim(x_start, x_end)
-        graph.get_plot().set_xticks(range(x_start, x_end, plot_time_step))
+        x_ticks = list(range(x_start, x_end + 1, plot_time_step))
+        if x_end not in x_ticks:
+            x_ticks.append(x_end)
+        graph.get_plot().set_xticks(x_ticks)
         graph.show()
 
     def save(self, file_path, emission_intensity=True, concentration=True, irf=True, crf=True, crf_ref=True, dGWP=True, AGTP=True):
