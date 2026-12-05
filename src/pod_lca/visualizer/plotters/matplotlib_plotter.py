@@ -26,6 +26,9 @@ class MatplotlibPlotter(AbstractPlotter):
         super().__init__()
         self.fig = None
         self.ax = None
+        self._stackplot_hover_items = []
+        self._stackplot_hover_annotation = None
+        self._stackplot_hover_connection = None
 
     # ================================
     # Constructors
@@ -54,6 +57,11 @@ class MatplotlibPlotter(AbstractPlotter):
     # ================================
     def clear_plot(self):
         """Clear the plot"""
+        if self._stackplot_hover_connection is not None:
+            self.fig.canvas.mpl_disconnect(self._stackplot_hover_connection)
+            self._stackplot_hover_connection = None
+        self._stackplot_hover_items = []
+        self._stackplot_hover_annotation = None
         self.ax.clear()
 
         return self
@@ -165,8 +173,55 @@ class MatplotlibPlotter(AbstractPlotter):
             Labels for y data series.
         colors : list of str or tuples
             Colors of named, hex string, or RGB tuples.
+
+        Each stack displays its label when hovered.
         """
-        self.ax.stackplot(x_data, *y_data, labels=labels, colors=colors)
+        collections = self.ax.stackplot(
+            x_data,
+            *y_data,
+            labels=labels,
+            colors=colors,
+            edgecolor="gray",
+            linewidth=0.25,
+            linestyle='-'
+        )
+        if labels is not None:
+            self._stackplot_hover_items.extend(
+                (collection, label)
+                for collection, label in zip(collections, labels)
+                if label is not None
+            )
+            if self._stackplot_hover_items and self._stackplot_hover_connection is None:
+                self._stackplot_hover_annotation = self.ax.annotate(
+                    "",
+                    xy=(0, 0),
+                    xytext=(12, 12),
+                    textcoords="offset points",
+                    bbox={"boxstyle": "round,pad=0.3", "fc": "white", "ec": "0.5", "alpha": 0.9},
+                )
+                self._stackplot_hover_annotation.set_visible(False)
+                self._stackplot_hover_connection = self.fig.canvas.mpl_connect(
+                    "motion_notify_event", self._on_stackplot_hover
+                )
+
+    def _on_stackplot_hover(self, event):
+        annotation = self._stackplot_hover_annotation
+        if annotation is None:
+            return
+
+        if event.inaxes is self.ax and event.xdata is not None and event.ydata is not None:
+            for collection, label in reversed(self._stackplot_hover_items):
+                contains, _ = collection.contains(event)
+                if contains:
+                    annotation.xy = (event.xdata, event.ydata)
+                    annotation.set_text(label)
+                    annotation.set_visible(True)
+                    self.fig.canvas.draw_idle()
+                    return
+
+        if annotation.get_visible():
+            annotation.set_visible(False)
+            self.fig.canvas.draw_idle()
 
     def draw_boxplot(self, data):
         """Draw a boxplot.
@@ -230,17 +285,19 @@ class MatplotlibPlotter(AbstractPlotter):
 
         return self
 
-    def set_legend(self, colors=None, labels=None, title=None):
+    def set_legend(self, colors=None, labels=None, title=None, **kwargs):
         """Set the legend of the plot. If colors and labels are given, override with patches.
 
         Parameters
         ----------
         colors : list
             List of colors, if patches are being used.
-        labels : str
+        labels : list
             List of labels, if patches are being used.
         title : str
             Title of the legend.
+        **kwargs
+            Additional keyword arguments passed to :meth:`matplotlib.axes.Axes.legend`.
 
         Raises
         ------
@@ -248,11 +305,11 @@ class MatplotlibPlotter(AbstractPlotter):
             Number of colors and labels does not match.
         """
         if (colors is None) and (labels is None):
-            self.ax.legend(title=title)
+            self.ax.legend(title=title, **kwargs)
         else:
             if len(colors) == len(labels):
                 legend_patches = [Patch(color=colors[i], label=labels[i]) for i in range(len(labels))]
-                self.ax.legend(handles=legend_patches, title=title)
+                self.ax.legend(handles=legend_patches, title=title, **kwargs)
             else:
                 raise IndexError("Number of colors and labels does not match.")
 
