@@ -35,6 +35,9 @@ search = [
     "scikit-learn >= 1.7",
     "nltk > 3.9"
 ]
+sankey = [
+    "plotly >= 5.0"
+]
 
 [tool.setuptools]
 package-dir = {"" = "src"}
