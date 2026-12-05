@@ -97,6 +97,46 @@ class Emissions(Records):
         """
         return self.get_temporal_emission_profile().get_duration()
 
+    @classmethod
+    def plot_sankey(
+        cls,
+        emissions,
+        output_path=None,
+        show=True,
+        scale_by_gwp=False,
+        gwp_time_horizon=100,
+    ):
+        from ...visualizer.plotters.plotly_plotter import PlotlyPlotter #imported here to only import plotly when sankey plotting is needed
+
+        return PlotlyPlotter.plot_sankey(
+            emissions,
+            output_path=output_path,
+            show=show,
+            scale_by_gwp=scale_by_gwp,
+            gwp_time_horizon=gwp_time_horizon,
+            record_attr_dict=cls.record_attr_dict,
+        )
+
+    @classmethod
+    def plot_sankey_from_csv(
+        cls,
+        file_path,
+        output_path=None,
+        show=True,
+        scale_by_gwp=False,
+        gwp_time_horizon=100,
+    ):
+        from ...visualizer.plotters.plotly_plotter import PlotlyPlotter #imported here to only import plotly when sankey plotting is needed
+
+        return PlotlyPlotter.plot_sankey_from_csv(
+            file_path,
+            output_path=output_path,
+            show=show,
+            scale_by_gwp=scale_by_gwp,
+            gwp_time_horizon=gwp_time_horizon,
+            record_attr_dict=cls.record_attr_dict,
+        )
+
 
 if __name__ == "__main__":
     pass

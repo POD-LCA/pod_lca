@@ -35,14 +35,45 @@ drf_record = DynamicRadiativeForcingRecord.from_csv(test_DLCI_file_path,
                                                    time_horizon=100, 
                                                    time_step=1/12)
 
+dlci_data = pd.read_csv(test_DLCI_file_path)
+product_column = next(
+    (column for column in ("Product", "Material", "Name") if column in dlci_data.columns),
+    None,
+)
+assembly_column = next(
+    (column for column in ("Assembly", "assembly") if column in dlci_data.columns),
+    None,
+)
+assembly_by_product = {}
+if product_column is not None and assembly_column is not None:
+    assembly_rows = dlci_data.dropna(subset=[product_column, assembly_column])
+    assembly_counts = assembly_rows.groupby(product_column)[assembly_column].nunique()
+    if (assembly_counts > 1).any():
+        raise ValueError("Each product must map to a single assembly for the Sankey plot.")
+    assembly_by_product = (
+        assembly_rows.drop_duplicates(subset=[product_column])
+        .set_index(product_column)[assembly_column]
+        .to_dict()
+    )
+
 emissions_list = drf_record.get_emissions_list()
 for emission in emissions_list:
     emission_profile = emission.get_temporal_emission_profile()
     name = emission_profile.get_name()
     lca_stage = emission_profile.get_attr()
     parent = Master.new(None, name, model, lca_stage, 1, None, None)
+    parent.assembly = assembly_by_product.get(name)
     emission.set_parent(parent)
 
+'''# Create a Sankey from the emissions loaded from the input DLCI CSV.
+sankey_output_file = Path("temp/emissions_sankey.html")
+sankey_output_file.parent.mkdir(parents=True, exist_ok=True)
+sankey_scale_by_gwp = True  # Set true to plot GWP-scaled kg CO2e instead of raw mass.
+Emissions.plot_sankey(
+    emissions_list,
+    output_path=sankey_output_file,
+    scale_by_gwp=sankey_scale_by_gwp,
+)'''
 
 # Dynamic Radiative Forcing Record evaluation and plot settings:
 drf_record.set_data()

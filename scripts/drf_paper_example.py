@@ -24,7 +24,8 @@ from pod_lca.lca_modules.building_envelope.material_property import EnvelopeMate
 from pod_lca.lca_modules.building_envelope.material_property import WindowMaterialPropertyGlazing
 from pod_lca.lca_modules.building_envelope.material_property import WindowMaterialPropertyGas
 from pod_lca.lca_modules.location import Location
-from pod_lca.units import INCH, METER, FEET
+from pod_lca.impacts import Emissions
+from pod_lca.units import INCH, METER, FEET, KILO, WATT_HOUR
 from pod_lca.units import Quantity as Q
 from pod_lca.utilities import ArrayMethods
 from pod_lca.utilities import DataExporter
@@ -189,3 +190,8 @@ graph.draw(b.get_impact_totals(impact_cat='GWP',
            "GWP (in kg CO2eq)",
            graph_type='stacked')
 graph.show()
+
+# Plot the inventory from the records generated above.
+Emissions.plot_sankey(emissions, output_path="emissions_sankey.html")
+# Alternatively, plot the exported CSV:
+# Emissions.plot_sankey_from_csv("all_emissions.csv", output_path="emissions_sankey.html")
