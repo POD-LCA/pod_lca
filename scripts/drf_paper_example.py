@@ -72,8 +72,8 @@ s.build(mui_type)
 m0 = EnvelopeMaterialPropertyMass.from_database(name='Clay brick', database_entry_name='Clay brick')
 m1 = EnvelopeMaterialPropertyAirGap.from_database(name='Window Air Gap', database_entry_name='Air')
 m2 = EnvelopeMaterialPropertyMass.from_database(name='EPS', database_entry_name='Expanded polystyrene (EPS) Type I',)
-m3 = EnvelopeMaterialPropertyMass.from_database(name='Gypsum Wall Board', database_entry_name='Gypsum board, 5/8 in')
-m4 = EnvelopeMaterialPropertyMass.from_database(name='Mineral wool blanket', database_entry_name='Heavy density mineral wool board')
+m3 = EnvelopeMaterialPropertyMass.from_database(name='Gypsum Wall Board', database_entry_name='Gypsum board, 1/2 in') # changed to 1/2 in to match the thickness in the wall assembly
+m4 = EnvelopeMaterialPropertyMass.from_database(name='Mineral wool blanket', database_entry_name='Heavy density mineral wool board') # TODO:check for mineral wool blanket match in database
 
 ## framed wall layers assembled
 layers_ = {
@@ -136,7 +136,7 @@ b = Building.from_assemblies(bname, location, built_year, life_span, s, be)
 # overide defaults - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
 # =================================
-# Set OPerational Analysis Inputs
+# Set Operational Analysis Inputs
 # =================================
 # b.set_eplus_path("temp/EnergyPlus-25-1-0/")
 # b.set_weather_file_path("src/pod_lca/data/operational_weather_seattle.epw") # default based on climate zone
@@ -148,10 +148,63 @@ b.operational_energy_method = 'eplus' # {'eplus', 'EUIs'}, default is 'eplus'
 DataExporter.df_to_csv(b.get_bom(), "bill_of_materials.csv")
 
 # =================================
+# Get A4 transport distances
+# =================================
+'''
+for assembly in b.get_assemblies():
+    for material in assembly.get_materials():
+        for leg in material.get_transportation() or []:
+            print(
+                f"{assembly.get_name()} | {material.get_name()} | "
+                f"{leg.get_mode().get_name()}: "
+                f"{leg.get_travel_dist()} {leg.get_dist_unit()}"
+            )
+'''
+# =================================
+# Get C2 transport distances
+# =================================
+# Initialize EOL transport legs and print C2 distances
+
+b.get_eol_impacts(lc_stage="C2")
+
+for assembly in b.get_assemblies():
+    for material in assembly.get_materials():
+        waste = material.get_waste_product()
+        if waste is None:
+            continue
+
+        for process in waste.get_waste_processes() or []:
+            leg = process.get_transportation_leg()
+            if leg is not None:
+                print(
+                    f"{assembly.get_name()} | {material.get_name()} | "
+                    f"{process.get_process_name()}: "
+                    f"{leg.get_travel_dist()} {leg.get_dist_unit()}"
+                )
+
+
+# =================================
 # Get Operational Impacts
 # =================================
 print(b.get_operational_impacts()) # default is 'total'
 print(b.get_operational_emissions()) 
+
+# =================================
+# Get Annual Operational Electricity Use
+# =================================
+annual_electricity_usage = b.get_operational_electricity_usasge(
+    method=b.operational_energy_method,
+    summed_at="year",
+    group_by_category=True,
+    group_by_zone=False,
+    unit=KILO * WATT_HOUR,
+)
+annual_end_uses = annual_electricity_usage["year"]
+annual_total = sum(annual_end_uses.values())
+print("Annual operational electricity use (kWh/year):")
+for end_use, quantity in annual_end_uses.items():
+    print(f"  {end_use}: {quantity:,.2f}")
+print(f"  Total: {annual_total:,.2f}")
 
 # =================================
 # Get Embodied Impacts
