@@ -32,7 +32,7 @@ setup:
     WASTE_PROCESS_STAGES:
       Recycle: C3
       Compost: C3
-      Incinerate: C4
+      Incinerate: C3
       Landfill: C4
   impacts:
     IMPACT_SOURCE_DATABASE: 'FLCAC' # Options: 'FLCAC' or 'ecoinvent391' or 'BAFU'
@@ -47,6 +47,7 @@ setup:
     BIOGENIC_MATERIAL_MOISTURE_CONTENT_DATABASE_HEADER: '%H2O (mass % moisture)'
   drf:
     IPCC_REPORT_VERSION: AR5
+    GHG_MIX_ESTIMATION: Closed Geometric Mean # Options: Maximum Likelihood, High/Low CO2/CH4/N2O
   operational:
     EPLUS_VERSION: '25.1.0' # Version of Energy + used in this release of POD_LCA
     TERRAIN: 'city'
@@ -151,7 +152,7 @@ file_paths:
     ASHRAE_SERVICE_LIFE: data/building_ashrae_service-life.csv
     RICS_WASTE_RATE: data/building_rics_waste-rate.csv
     ASHRAE_WASTE_RATE: data/building_ashrae_waste-rate.csv
-    DRF_CATEGORIES: data/buildings_podlca_drf-categoris.csv
+    DRF_CATEGORIES: data/buildings_podlca_drf-categories.csv
     EUI: data/building_podlca_eui.csv
     SAMPLE_BUILDING_STRUCTURES: data/buildings_podlca_sample-structures.csv
     IDF_IMPACT_DATA_PRODUCT_MAP: data/building_podlca_idf-to-database-material-mapping.csv
