@@ -146,6 +146,10 @@ class Location:
 
         location.set_city(zip_code=zipcode)
         location.set_state(zip_code=zipcode)
+        location.set_cfs_area()
+        if location.get_state() is not None:
+            location.set_faf_domestic_region()
+        location.set_us_coast()
 
         if set_all_location_data:
             try:
@@ -165,10 +169,6 @@ class Location:
                 location_data = geolocator.reverse(
                     location.get_cordinates(), addressdetails=True, zoom=15, language="en"
                 )  # zoom level 14 = neighbourhood
-
-                location.set_cfs_area()
-                location.set_faf_domestic_region()
-                location.set_us_coast()
 
             except Exception as e:
                 print(f"Error retrieving location data: {e}")
@@ -418,7 +418,7 @@ class Location:
         if zip_code is not None:
             try:
                 data = DataImporter.csv_to_pandas(config["file_paths"]["location"]["US_ZIP_STATE"],
-                                                  dtype={"USZIP": str})
+                                                  dtype_map={"USZIP": str})
                 self.city = data.loc[data["USZIP"] == zip_code, "City"].iloc[0]
             except:
                 self.city = None
@@ -447,7 +447,7 @@ class Location:
         if zip_code is not None:
             try:
                 data = DataImporter.csv_to_pandas(config["file_paths"]["location"]["US_ZIP_STATE"],
-                                                  dtype={"USZIP": str})
+                                                  dtype_map={"USZIP": str})
                 self.state = data.loc[data["USZIP"] == zip_code, "State"].iloc[0]
 
                 us_states = DataImporter.json_to_dict(config["file_paths"]["location"]["US_STATES"])
