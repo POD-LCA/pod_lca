@@ -186,16 +186,31 @@ class BuildingMaterialImpactsDatabase(ImpactsDatabase):
     def emissions_from_drf_category(data):
         """ Missing emission data replaced with emissions computed based in DRF categories.
         """
-        drf_categories = DataImporter.csv_to_dict(config['file_paths']['building']['DRF_CATEGORIES'], "DRF_Category")
-        drf_category = data["DRF Category"]
+        drf_categories_path = config['file_paths']['building']['DRF_CATEGORIES']
+        drf_rows = DataImporter.csv_to_dict(drf_categories_path)
+        drf_category_value = config['setup']['drf']['GHG_MIX_ESTIMATION'] 
+        drf_categories = {
+            row['DRF_Category']: row
+            for row in drf_rows.values()
+            if row['DRF_Category'] == 'CF' or row['Value'] == drf_category_value
+        }
+        drf_category = str(data["DRF Category"])
+
+        if 'CF' not in drf_categories:
+            raise ValueError(f"DRF categories file is missing the characterization factor (CF) row: {drf_categories_path}")
+        if drf_category not in drf_categories:
+            raise ValueError(
+                f"No DRF category {drf_category} with Value {drf_category_value!r} "
+                f"in {drf_categories_path}"
+            )
 
         impacts_cat = drf_categories['CF']['Value']
         impact_val = data[impacts_cat]
         for emission in config['setup']['INVENTORY_ITEMS']['EMISSION_INVENTORIES']:
-            if emission in drf_categories['CF'] and isna(data[emission]):
-                data.loc[emission] = impact_val * (float(drf_categories[str(drf_category)][emission]) / 100) / float(drf_categories['CF'][emission])
-
-        # TODO: incorporate 'Value' variable
+            emission_header = f"%GWP_{emission}"
+            if emission_header in drf_categories['CF'] and isna(data[emission]):
+                gwp_contribution = (float(drf_categories[drf_category][emission_header].rstrip("%")) / 100)
+                data.loc[emission] = (impact_val * gwp_contribution / float(drf_categories['CF'][emission_header]))
         return data  
 
 
