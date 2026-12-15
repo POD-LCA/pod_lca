@@ -46,7 +46,7 @@ class OperationalMixins:
         """
         return self.operational_electricity_product
 
-    def get_operational_electricity_usasge(self, method='EUI', summed_at='year', group_by_category=True, group_by_zone=False, unit=WATT_HOUR):
+    def get_operational_electricity_usage(self, method='EUI', summed_at='year', group_by_category=True, group_by_zone=False, unit=WATT_HOUR):
         """ Get the operational electricity demands of the building.
 
         Parameters
