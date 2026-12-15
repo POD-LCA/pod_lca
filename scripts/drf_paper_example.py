@@ -84,8 +84,6 @@ layers_ = {
     5:Layer.from_property_and_thickness(m3.name, m3, Q(0.5,  INCH), 'interior_finish'),
 }
 
-layers_[0].set_structural(True)
-
 ## framed wall framing
 framing_name                  = 'wooden_framing'
 framing_material_property     = EnvelopeMaterialPropertyMass.from_database(name="Softwood Lumber", database_entry_name='Softwood Lumber')
