@@ -183,16 +183,23 @@ class BuildingMaterialImpactsDatabase(ImpactsDatabase):
             return True
         
     @staticmethod
-    def emissions_from_drf_category(data):
+    def emissions_from_drf_category(data, GHG_mix_value='Closed Geometric Mean'):
         """ Missing emission data replaced with emissions computed based in DRF categories.
+
+        Parameters
+        ----------
+        data : pandas.Series
+            Data containing GWP impact values and corresponding DRF category for GHG mix estimation. 
+            Options: 'Closed Geometric Mean', 'Maximum Likelihood', 'High CO2', 'Low CO2', 'High CH4', 'Low CH4', 'High N2O', 'Low N2O'.
+        GHG_mix_value : str
+            DRF category value used to estimate the greenhouse gas mix corresponding to the GHG mix estimation data.
         """
         drf_categories_path = config['file_paths']['building']['DRF_CATEGORIES']
         drf_rows = DataImporter.csv_to_dict(drf_categories_path)
-        drf_category_value = config['setup']['drf']['GHG_MIX_ESTIMATION'] 
         drf_categories = {
             row['DRF_Category']: row
             for row in drf_rows.values()
-            if row['DRF_Category'] == 'CF' or row['Value'] == drf_category_value
+            if row['DRF_Category'] == 'CF' or row['Value'] == GHG_mix_value
         }
         drf_category = str(data["DRF Category"])
 
@@ -200,7 +207,7 @@ class BuildingMaterialImpactsDatabase(ImpactsDatabase):
             raise ValueError(f"DRF categories file is missing the characterization factor (CF) row: {drf_categories_path}")
         if drf_category not in drf_categories:
             raise ValueError(
-                f"No DRF category {drf_category} with Value {drf_category_value!r} "
+                f"No DRF category {drf_category} with Value {GHG_mix_value!r} "
                 f"in {drf_categories_path}"
             )
 
