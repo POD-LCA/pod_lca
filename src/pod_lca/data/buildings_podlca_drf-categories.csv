@@ -1,0 +1,434 @@
+DRF_Category,ISIC Level,ISIC Category,Value,%GWP_CO2,%GWP_CH4,%GWP_N2O,CO2 emissions [kgCO2/kgCO2eq],CH4 emissions [kgCH4/kgCO2eq],N2O emissions [kgN2O/kgCO2eq],Process Count
+C,Division,C:Manufacturing,Closed Geometric Mean,88.70%,10.70%,0.60%,8.87E-01,3.82E-03,2.26E-05,3866
+C,Division,C:Manufacturing,Maximum Likelihood,85.10%,12.50%,2.40%,8.51E-01,4.46E-03,9.06E-05,3866
+C,Division,C:Manufacturing,High CO2,100.00%,0.00%,0.00%,1.00E+00,0.00E+00,0.00E+00,3866
+C,Division,C:Manufacturing,Low CO2,35.30%,0.00%,64.70%,3.53E-01,0.00E+00,2.44E-03,3866
+C,Division,C:Manufacturing,High CH4,41.50%,58.30%,0.20%,4.15E-01,2.08E-02,7.55E-06,3866
+C,Division,C:Manufacturing,Low CH4,99.80%,0.00%,0.20%,9.98E-01,0.00E+00,7.55E-06,3866
+C,Division,C:Manufacturing,High N2O,35.30%,0.00%,64.70%,3.53E-01,0.00E+00,2.44E-03,3866
+C,Division,C:Manufacturing,Low N2O,79.80%,20.20%,0.00%,7.98E-01,7.21E-03,0.00E+00,3866
+13,Section,13:Manufacture of textiles,Closed Geometric Mean,82.20%,12.00%,5.80%,8.22E-01,4.29E-03,2.19E-04,70
+13,Section,13:Manufacture of textiles,Maximum Likelihood,75.60%,15.10%,9.30%,7.56E-01,5.39E-03,3.51E-04,70
+13,Section,13:Manufacture of textiles,High CO2,100.00%,0.00%,0.00%,1.00E+00,0.00E+00,0.00E+00,70
+13,Section,13:Manufacture of textiles,Low CO2,35.20%,37.00%,27.80%,3.52E-01,1.32E-02,1.05E-03,70
+13,Section,13:Manufacture of textiles,High CH4,35.20%,37.00%,27.80%,3.52E-01,1.32E-02,1.05E-03,70
+13,Section,13:Manufacture of textiles,Low CH4,100.00%,0.00%,0.00%,1.00E+00,0.00E+00,0.00E+00,70
+13,Section,13:Manufacture of textiles,High N2O,67.40%,0.00%,32.60%,6.74E-01,0.00E+00,1.23E-03,70
+13,Section,13:Manufacture of textiles,Low N2O,88.60%,11.40%,0.00%,8.86E-01,4.07E-03,0.00E+00,70
+16,Section,"16:Manufacture of wood and of products of wood and cork, except furniture; manufacture of articles of straw and plaiting materials",Closed Geometric Mean,88.40%,10.10%,1.50%,8.84E-01,3.61E-03,5.66E-05,437
+16,Section,"16:Manufacture of wood and of products of wood and cork, except furniture; manufacture of articles of straw and plaiting materials",Maximum Likelihood,87.80%,10.40%,1.80%,8.78E-01,3.71E-03,6.79E-05,437
+16,Section,"16:Manufacture of wood and of products of wood and cork, except furniture; manufacture of articles of straw and plaiting materials",High CO2,95.70%,3.90%,0.40%,9.57E-01,1.39E-03,1.51E-05,437
+16,Section,"16:Manufacture of wood and of products of wood and cork, except furniture; manufacture of articles of straw and plaiting materials",Low CO2,78.70%,19.10%,2.20%,7.87E-01,6.82E-03,8.30E-05,437
+16,Section,"16:Manufacture of wood and of products of wood and cork, except furniture; manufacture of articles of straw and plaiting materials",High CH4,79.10%,19.90%,1.00%,7.91E-01,7.11E-03,3.77E-05,437
+16,Section,"16:Manufacture of wood and of products of wood and cork, except furniture; manufacture of articles of straw and plaiting materials",Low CH4,95.10%,3.70%,1.20%,9.51E-01,1.32E-03,4.53E-05,437
+16,Section,"16:Manufacture of wood and of products of wood and cork, except furniture; manufacture of articles of straw and plaiting materials",High N2O,84.10%,9.20%,6.70%,8.41E-01,3.29E-03,2.53E-04,437
+16,Section,"16:Manufacture of wood and of products of wood and cork, except furniture; manufacture of articles of straw and plaiting materials",Low N2O,89.80%,10.20%,0.00%,8.98E-01,3.64E-03,0.00E+00,437
+17,Section,17:Manufacture of paper and paper products,Closed Geometric Mean,86.50%,12.00%,1.50%,8.65E-01,4.29E-03,5.66E-05,172
+17,Section,17:Manufacture of paper and paper products,Maximum Likelihood,85.50%,12.40%,2.10%,8.55E-01,4.43E-03,7.92E-05,172
+17,Section,17:Manufacture of paper and paper products,High CO2,96.40%,3.40%,0.20%,9.64E-01,1.21E-03,7.55E-06,172
+17,Section,17:Manufacture of paper and paper products,Low CO2,72.40%,25.80%,1.80%,7.24E-01,9.21E-03,6.79E-05,172
+17,Section,17:Manufacture of paper and paper products,High CH4,72.80%,26.50%,0.70%,7.28E-01,9.46E-03,2.64E-05,172
+17,Section,17:Manufacture of paper and paper products,Low CH4,95.80%,3.20%,1.00%,9.58E-01,1.14E-03,3.77E-05,172
+17,Section,17:Manufacture of paper and paper products,High N2O,80.10%,10.60%,9.30%,8.01E-01,3.79E-03,3.51E-04,172
+17,Section,17:Manufacture of paper and paper products,Low N2O,88.40%,11.60%,0.00%,8.84E-01,4.14E-03,0.00E+00,172
+19,Section,19:Manufacture of coke and refined petroleum products,Closed Geometric Mean,74.00%,25.90%,0.10%,7.40E-01,9.25E-03,3.77E-06,286
+19,Section,19:Manufacture of coke and refined petroleum products,Maximum Likelihood,69.60%,27.80%,2.60%,6.96E-01,9.93E-03,9.81E-05,286
+19,Section,19:Manufacture of coke and refined petroleum products,High CO2,100.00%,0.00%,0.00%,1.00E+00,0.00E+00,0.00E+00,286
+19,Section,19:Manufacture of coke and refined petroleum products,Low CO2,41.70%,58.30%,0.00%,4.17E-01,2.08E-02,0.00E+00,286
+19,Section,19:Manufacture of coke and refined petroleum products,High CH4,41.70%,58.30%,0.00%,4.17E-01,2.08E-02,0.00E+00,286
+19,Section,19:Manufacture of coke and refined petroleum products,Low CH4,99.80%,0.00%,0.20%,9.98E-01,0.00E+00,7.55E-06,286
+19,Section,19:Manufacture of coke and refined petroleum products,High N2O,50.40%,14.20%,35.40%,5.04E-01,5.07E-03,1.34E-03,286
+19,Section,19:Manufacture of coke and refined petroleum products,Low N2O,79.80%,20.20%,0.00%,7.98E-01,7.21E-03,0.00E+00,286
+20,Section,20:Manufacture of chemicals and chemical products,Closed Geometric Mean,88.40%,11.10%,0.50%,8.84E-01,3.96E-03,1.89E-05,1573
+20,Section,20:Manufacture of chemicals and chemical products,Maximum Likelihood,84.60%,13.00%,2.40%,8.46E-01,4.64E-03,9.06E-05,1573
+20,Section,20:Manufacture of chemicals and chemical products,High CO2,100.00%,0.00%,0.00%,1.00E+00,0.00E+00,0.00E+00,1573
+20,Section,20:Manufacture of chemicals and chemical products,Low CO2,70.90%,6.20%,22.90%,7.09E-01,2.21E-03,8.64E-04,1573
+20,Section,20:Manufacture of chemicals and chemical products,High CH4,55.60%,44.40%,0.00%,5.56E-01,1.59E-02,0.00E+00,1573
+20,Section,20:Manufacture of chemicals and chemical products,Low CH4,99.80%,0.00%,0.20%,9.98E-01,0.00E+00,7.55E-06,1573
+20,Section,20:Manufacture of chemicals and chemical products,High N2O,70.90%,6.20%,22.90%,7.09E-01,2.21E-03,8.64E-04,1573
+20,Section,20:Manufacture of chemicals and chemical products,Low N2O,76.40%,23.60%,0.00%,7.64E-01,8.43E-03,0.00E+00,1573
+22,Section,22:Manufacture of rubber and plastics products,Closed Geometric Mean,87.90%,11.80%,0.30%,8.79E-01,4.21E-03,1.13E-05,71
+22,Section,22:Manufacture of rubber and plastics products,Maximum Likelihood,86.60%,12.50%,0.90%,8.66E-01,4.46E-03,3.40E-05,71
+22,Section,22:Manufacture of rubber and plastics products,High CO2,100.00%,0.00%,0.00%,1.00E+00,0.00E+00,0.00E+00,71
+22,Section,22:Manufacture of rubber and plastics products,Low CO2,75.80%,24.20%,0.00%,7.58E-01,8.64E-03,0.00E+00,71
+22,Section,22:Manufacture of rubber and plastics products,High CH4,75.80%,24.20%,0.00%,7.58E-01,8.64E-03,0.00E+00,71
+22,Section,22:Manufacture of rubber and plastics products,Low CH4,99.80%,0.00%,0.20%,9.98E-01,0.00E+00,7.55E-06,71
+22,Section,22:Manufacture of rubber and plastics products,High N2O,82.10%,10.20%,7.70%,8.21E-01,3.64E-03,2.91E-04,71
+22,Section,22:Manufacture of rubber and plastics products,Low N2O,81.40%,18.60%,0.00%,8.14E-01,6.64E-03,0.00E+00,71
+23,Section,23:Manufacture of other non-metallic mineral products,Closed Geometric Mean,95.00%,4.80%,0.20%,9.50E-01,1.71E-03,7.55E-06,379
+23,Section,23:Manufacture of other non-metallic mineral products,Maximum Likelihood,93.00%,5.95%,1.05%,9.30E-01,2.13E-03,3.96E-05,379
+23,Section,23:Manufacture of other non-metallic mineral products,High CO2,100.00%,0.00%,0.00%,1.00E+00,0.00E+00,0.00E+00,379
+23,Section,23:Manufacture of other non-metallic mineral products,Low CO2,40.40%,59.60%,0.00%,4.04E-01,2.13E-02,0.00E+00,379
+23,Section,23:Manufacture of other non-metallic mineral products,High CH4,40.40%,59.60%,0.00%,4.04E-01,2.13E-02,0.00E+00,379
+23,Section,23:Manufacture of other non-metallic mineral products,Low CH4,99.80%,0.00%,0.20%,9.98E-01,0.00E+00,7.55E-06,379
+23,Section,23:Manufacture of other non-metallic mineral products,High N2O,86.30%,3.00%,10.70%,8.63E-01,1.07E-03,4.04E-04,379
+23,Section,23:Manufacture of other non-metallic mineral products,Low N2O,99.90%,0.10%,0.00%,9.99E-01,3.57E-05,0.00E+00,379
+24,Section,24:Manufacture of basic metals,Closed Geometric Mean,91.00%,8.10%,0.90%,9.10E-01,2.89E-03,3.40E-05,395
+24,Section,24:Manufacture of basic metals,Maximum Likelihood,90.30%,8.45%,1.25%,9.03E-01,3.02E-03,4.72E-05,395
+24,Section,24:Manufacture of basic metals,High CO2,97.40%,2.40%,0.20%,9.74E-01,8.57E-04,7.55E-06,395
+24,Section,24:Manufacture of basic metals,Low CO2,81.50%,17.50%,1.00%,8.15E-01,6.25E-03,3.77E-05,395
+24,Section,24:Manufacture of basic metals,High CH4,81.80%,17.80%,0.40%,8.18E-01,6.36E-03,1.51E-05,395
+24,Section,24:Manufacture of basic metals,Low CH4,97.10%,2.30%,0.60%,9.71E-01,8.21E-04,2.26E-05,395
+24,Section,24:Manufacture of basic metals,High N2O,87.00%,7.40%,5.60%,8.70E-01,2.64E-03,2.11E-04,395
+24,Section,24:Manufacture of basic metals,Low N2O,92.20%,7.80%,0.00%,9.22E-01,2.79E-03,0.00E+00,395
+25,Section,"25:Manufacture of fabricated metal products, except machinery and equipment",Closed Geometric Mean,87.10%,12.10%,0.80%,8.71E-01,4.32E-03,3.02E-05,343
+25,Section,"25:Manufacture of fabricated metal products, except machinery and equipment",Maximum Likelihood,86.00%,12.50%,1.50%,8.60E-01,4.46E-03,5.66E-05,343
+25,Section,"25:Manufacture of fabricated metal products, except machinery and equipment",High CO2,96.90%,2.90%,0.20%,9.69E-01,1.04E-03,7.55E-06,343
+25,Section,"25:Manufacture of fabricated metal products, except machinery and equipment",Low CO2,71.90%,27.90%,0.20%,7.19E-01,9.96E-03,7.55E-06,343
+25,Section,"25:Manufacture of fabricated metal products, except machinery and equipment",High CH4,71.90%,27.90%,0.20%,7.19E-01,9.96E-03,7.55E-06,343
+25,Section,"25:Manufacture of fabricated metal products, except machinery and equipment",Low CH4,96.90%,2.90%,0.20%,9.69E-01,1.04E-03,7.55E-06,343
+25,Section,"25:Manufacture of fabricated metal products, except machinery and equipment",High N2O,81.40%,10.70%,7.90%,8.14E-01,3.82E-03,2.98E-04,343
+25,Section,"25:Manufacture of fabricated metal products, except machinery and equipment",Low N2O,96.60%,3.40%,0.00%,9.66E-01,1.21E-03,0.00E+00,343
+27,Section,27:Manufacture of electrical equipment,Closed Geometric Mean,87.40%,11.70%,0.90%,8.74E-01,4.18E-03,3.40E-05,140
+27,Section,27:Manufacture of electrical equipment,Maximum Likelihood,86.30%,12.20%,1.50%,8.63E-01,4.36E-03,5.66E-05,140
+27,Section,27:Manufacture of electrical equipment,High CO2,97.20%,2.60%,0.20%,9.72E-01,9.29E-04,7.55E-06,140
+27,Section,27:Manufacture of electrical equipment,Low CO2,72.20%,27.40%,0.40%,7.22E-01,9.79E-03,1.51E-05,140
+27,Section,27:Manufacture of electrical equipment,High CH4,72.20%,27.60%,0.20%,7.22E-01,9.86E-03,7.55E-06,140
+27,Section,27:Manufacture of electrical equipment,Low CH4,97.20%,2.60%,0.20%,9.72E-01,9.29E-04,7.55E-06,140
+27,Section,27:Manufacture of electrical equipment,High N2O,81.50%,10.20%,8.30%,8.15E-01,3.64E-03,3.13E-04,140
+27,Section,27:Manufacture of electrical equipment,Low N2O,96.00%,4.00%,0.00%,9.60E-01,1.43E-03,0.00E+00,140
+131,Group,"131:Spinning, weaving and finishing of textiles",Closed Geometric Mean,81.10%,12.40%,6.50%,8.11E-01,4.43E-03,2.45E-04,62
+131,Group,"131:Spinning, weaving and finishing of textiles",Maximum Likelihood,74.60%,15.30%,10.10%,7.46E-01,5.46E-03,3.81E-04,62
+131,Group,"131:Spinning, weaving and finishing of textiles",High CO2,100.00%,0.00%,0.00%,1.00E+00,0.00E+00,0.00E+00,62
+131,Group,"131:Spinning, weaving and finishing of textiles",Low CO2,33.30%,38.00%,28.70%,3.33E-01,1.36E-02,1.08E-03,62
+131,Group,"131:Spinning, weaving and finishing of textiles",High CH4,33.30%,38.00%,28.70%,3.33E-01,1.36E-02,1.08E-03,62
+131,Group,"131:Spinning, weaving and finishing of textiles",Low CH4,100.00%,0.00%,0.00%,1.00E+00,0.00E+00,0.00E+00,62
+131,Group,"131:Spinning, weaving and finishing of textiles",High N2O,67.40%,0.00%,32.60%,6.74E-01,0.00E+00,1.23E-03,62
+131,Group,"131:Spinning, weaving and finishing of textiles",Low N2O,88.60%,11.40%,0.00%,8.86E-01,4.07E-03,0.00E+00,62
+161,Group,161:Sawmilling and planing of wood,Closed Geometric Mean,88.70%,9.85%,1.45%,8.87E-01,3.52E-03,5.47E-05,313
+161,Group,161:Sawmilling and planing of wood,Maximum Likelihood,88.20%,10.10%,1.70%,8.82E-01,3.61E-03,6.42E-05,313
+161,Group,161:Sawmilling and planing of wood,High CO2,95.20%,4.20%,0.60%,9.52E-01,1.50E-03,2.26E-05,313
+161,Group,161:Sawmilling and planing of wood,Low CO2,80.10%,17.80%,2.10%,8.01E-01,6.36E-03,7.92E-05,313
+161,Group,161:Sawmilling and planing of wood,High CH4,80.50%,18.50%,1.00%,8.05E-01,6.61E-03,3.77E-05,313
+161,Group,161:Sawmilling and planing of wood,Low CH4,94.80%,4.00%,1.20%,9.48E-01,1.43E-03,4.53E-05,313
+161,Group,161:Sawmilling and planing of wood,High N2O,84.90%,9.20%,5.90%,8.49E-01,3.29E-03,2.23E-04,313
+161,Group,161:Sawmilling and planing of wood,Low N2O,90.00%,10.00%,0.00%,9.00E-01,3.57E-03,0.00E+00,313
+162,Group,"162:Manufacture of products of wood, cork, straw and plaiting materials",Closed Geometric Mean,87.70%,10.70%,1.60%,8.77E-01,3.82E-03,6.04E-05,124
+162,Group,"162:Manufacture of products of wood, cork, straw and plaiting materials",Maximum Likelihood,86.90%,11.00%,2.10%,8.69E-01,3.93E-03,7.92E-05,124
+162,Group,"162:Manufacture of products of wood, cork, straw and plaiting materials",High CO2,96.30%,3.30%,0.40%,9.63E-01,1.18E-03,1.51E-05,124
+162,Group,"162:Manufacture of products of wood, cork, straw and plaiting materials",Low CO2,75.50%,22.30%,2.20%,7.55E-01,7.96E-03,8.30E-05,124
+162,Group,"162:Manufacture of products of wood, cork, straw and plaiting materials",High CH4,76.10%,23.10%,0.80%,7.61E-01,8.25E-03,3.02E-05,124
+162,Group,"162:Manufacture of products of wood, cork, straw and plaiting materials",Low CH4,95.70%,3.10%,1.20%,9.57E-01,1.11E-03,4.53E-05,124
+162,Group,"162:Manufacture of products of wood, cork, straw and plaiting materials",High N2O,82.00%,9.60%,8.40%,8.20E-01,3.43E-03,3.17E-04,124
+162,Group,"162:Manufacture of products of wood, cork, straw and plaiting materials",Low N2O,89.60%,10.40%,0.00%,8.96E-01,3.71E-03,0.00E+00,124
+170,Group,170:Manufacture of paper and paper products,Closed Geometric Mean,86.50%,12.00%,1.50%,8.65E-01,4.29E-03,5.66E-05,172
+170,Group,170:Manufacture of paper and paper products,Maximum Likelihood,85.50%,12.40%,2.10%,8.55E-01,4.43E-03,7.92E-05,172
+170,Group,170:Manufacture of paper and paper products,High CO2,96.40%,3.40%,0.20%,9.64E-01,1.21E-03,7.55E-06,172
+170,Group,170:Manufacture of paper and paper products,Low CO2,72.40%,25.80%,1.80%,7.24E-01,9.21E-03,6.79E-05,172
+170,Group,170:Manufacture of paper and paper products,High CH4,72.80%,26.50%,0.70%,7.28E-01,9.46E-03,2.64E-05,172
+170,Group,170:Manufacture of paper and paper products,Low CH4,95.80%,3.20%,1.00%,9.58E-01,1.14E-03,3.77E-05,172
+170,Group,170:Manufacture of paper and paper products,High N2O,80.10%,10.60%,9.30%,8.01E-01,3.79E-03,3.51E-04,172
+170,Group,170:Manufacture of paper and paper products,Low N2O,88.40%,11.60%,0.00%,8.84E-01,4.14E-03,0.00E+00,172
+192,Group,192:Manufacture of refined petroleum products,Closed Geometric Mean,74.50%,25.40%,0.10%,7.45E-01,9.07E-03,3.77E-06,278
+192,Group,192:Manufacture of refined petroleum products,Maximum Likelihood,70.00%,27.50%,2.50%,7.00E-01,9.82E-03,9.43E-05,278
+192,Group,192:Manufacture of refined petroleum products,High CO2,100.00%,0.00%,0.00%,1.00E+00,0.00E+00,0.00E+00,278
+192,Group,192:Manufacture of refined petroleum products,Low CO2,41.70%,58.30%,0.00%,4.17E-01,2.08E-02,0.00E+00,278
+192,Group,192:Manufacture of refined petroleum products,High CH4,41.70%,58.30%,0.00%,4.17E-01,2.08E-02,0.00E+00,278
+192,Group,192:Manufacture of refined petroleum products,Low CH4,99.80%,0.00%,0.20%,9.98E-01,0.00E+00,7.55E-06,278
+192,Group,192:Manufacture of refined petroleum products,High N2O,50.80%,13.80%,35.40%,5.08E-01,4.93E-03,1.34E-03,278
+192,Group,192:Manufacture of refined petroleum products,Low N2O,79.80%,20.20%,0.00%,7.98E-01,7.21E-03,0.00E+00,278
+201,Group,"201:Manufacture of basic chemicals, fertilizers and nitrogen compounds, plastics",Closed Geometric Mean,88.30%,11.20%,0.50%,8.83E-01,4.00E-03,1.89E-05,1345
+201,Group,"201:Manufacture of basic chemicals, fertilizers and nitrogen compounds, plastics",Maximum Likelihood,84.20%,13.30%,2.50%,8.42E-01,4.75E-03,9.43E-05,1345
+201,Group,"201:Manufacture of basic chemicals, fertilizers and nitrogen compounds, plastics",High CO2,100.00%,0.00%,0.00%,1.00E+00,0.00E+00,0.00E+00,1345
+201,Group,"201:Manufacture of basic chemicals, fertilizers and nitrogen compounds, plastics",Low CO2,69.30%,6.00%,24.70%,6.93E-01,2.14E-03,9.32E-04,1345
+201,Group,"201:Manufacture of basic chemicals, fertilizers and nitrogen compounds, plastics",High CH4,55.60%,44.40%,0.00%,5.56E-01,1.59E-02,0.00E+00,1345
+201,Group,"201:Manufacture of basic chemicals, fertilizers and nitrogen compounds, plastics",Low CH4,100.00%,0.00%,0.00%,1.00E+00,0.00E+00,0.00E+00,1345
+201,Group,"201:Manufacture of basic chemicals, fertilizers and nitrogen compounds, plastics",High N2O,69.20%,6.10%,24.70%,6.92E-01,2.18E-03,9.32E-04,1345
+201,Group,"201:Manufacture of basic chemicals, fertilizers and nitrogen compounds, plastics",Low N2O,76.40%,23.60%,0.00%,7.64E-01,8.43E-03,0.00E+00,1345
+202,Group,202:Manufacture of other chemical products,Closed Geometric Mean,88.40%,10.30%,1.30%,8.84E-01,3.68E-03,4.91E-05,222
+202,Group,202:Manufacture of other chemical products,Maximum Likelihood,86.80%,11.00%,2.20%,8.68E-01,3.93E-03,8.30E-05,222
+202,Group,202:Manufacture of other chemical products,High CO2,98.50%,1.30%,0.20%,9.85E-01,4.64E-04,7.55E-06,222
+202,Group,202:Manufacture of other chemical products,Low CO2,70.70%,28.70%,0.60%,7.07E-01,1.03E-02,2.26E-05,222
+202,Group,202:Manufacture of other chemical products,High CH4,70.80%,29.00%,0.20%,7.08E-01,1.04E-02,7.55E-06,222
+202,Group,202:Manufacture of other chemical products,Low CH4,98.50%,1.30%,0.20%,9.85E-01,4.64E-04,7.55E-06,222
+202,Group,202:Manufacture of other chemical products,High N2O,79.90%,8.60%,11.50%,7.99E-01,3.07E-03,4.34E-04,222
+202,Group,202:Manufacture of other chemical products,Low N2O,77.60%,22.40%,0.00%,7.76E-01,8.00E-03,0.00E+00,222
+222,Group,222:Manufacture of plastics products,Closed Geometric Mean,88.00%,11.80%,0.20%,8.80E-01,4.21E-03,7.55E-06,69
+222,Group,222:Manufacture of plastics products,Maximum Likelihood,86.60%,12.40%,1.00%,8.66E-01,4.43E-03,3.77E-05,69
+222,Group,222:Manufacture of plastics products,High CO2,100.00%,0.00%,0.00%,1.00E+00,0.00E+00,0.00E+00,69
+222,Group,222:Manufacture of plastics products,Low CO2,75.80%,24.20%,0.00%,7.58E-01,8.64E-03,0.00E+00,69
+222,Group,222:Manufacture of plastics products,High CH4,75.80%,24.20%,0.00%,7.58E-01,8.64E-03,0.00E+00,69
+222,Group,222:Manufacture of plastics products,Low CH4,99.80%,0.00%,0.20%,9.98E-01,0.00E+00,7.55E-06,69
+222,Group,222:Manufacture of plastics products,High N2O,82.00%,10.20%,7.80%,8.20E-01,3.64E-03,2.94E-04,69
+222,Group,222:Manufacture of plastics products,Low N2O,81.40%,18.60%,0.00%,8.14E-01,6.64E-03,0.00E+00,69
+231,Group,231:Manufacture of glass and glass products,Closed Geometric Mean,91.10%,8.30%,0.60%,9.11E-01,2.96E-03,2.26E-05,41
+231,Group,231:Manufacture of glass and glass products,Maximum Likelihood,90.60%,8.50%,0.90%,9.06E-01,3.04E-03,3.40E-05,41
+231,Group,231:Manufacture of glass and glass products,High CO2,96.70%,3.10%,0.20%,9.67E-01,1.11E-03,7.55E-06,41
+231,Group,231:Manufacture of glass and glass products,Low CO2,83.30%,16.10%,0.60%,8.33E-01,5.75E-03,2.26E-05,41
+231,Group,231:Manufacture of glass and glass products,High CH4,83.50%,16.30%,0.20%,8.35E-01,5.82E-03,7.55E-06,41
+231,Group,231:Manufacture of glass and glass products,Low CH4,96.50%,3.10%,0.40%,9.65E-01,1.11E-03,1.51E-05,41
+231,Group,231:Manufacture of glass and glass products,High N2O,88.30%,7.80%,3.90%,8.83E-01,2.79E-03,1.47E-04,41
+231,Group,231:Manufacture of glass and glass products,Low N2O,91.80%,8.20%,0.00%,9.18E-01,2.93E-03,0.00E+00,41
+239,Group,239:Manufacture of non-metallic mineral products n.e.c.,Closed Geometric Mean,95.30%,4.50%,0.20%,9.53E-01,1.61E-03,7.55E-06,338
+239,Group,239:Manufacture of non-metallic mineral products n.e.c.,Maximum Likelihood,93.20%,5.75%,1.05%,9.32E-01,2.05E-03,3.96E-05,338
+239,Group,239:Manufacture of non-metallic mineral products n.e.c.,High CO2,100.00%,0.00%,0.00%,1.00E+00,0.00E+00,0.00E+00,338
+239,Group,239:Manufacture of non-metallic mineral products n.e.c.,Low CO2,38.80%,61.20%,0.00%,3.88E-01,2.19E-02,0.00E+00,338
+239,Group,239:Manufacture of non-metallic mineral products n.e.c.,High CH4,38.80%,61.20%,0.00%,3.88E-01,2.19E-02,0.00E+00,338
+239,Group,239:Manufacture of non-metallic mineral products n.e.c.,Low CH4,100.00%,0.00%,0.00%,1.00E+00,0.00E+00,0.00E+00,338
+239,Group,239:Manufacture of non-metallic mineral products n.e.c.,High N2O,86.40%,2.60%,11.00%,8.64E-01,9.29E-04,4.15E-04,338
+239,Group,239:Manufacture of non-metallic mineral products n.e.c.,Low N2O,99.90%,0.10%,0.00%,9.99E-01,3.57E-05,0.00E+00,338
+241,Group,241:Manufacture of basic iron and steel,Closed Geometric Mean,91.10%,8.35%,0.55%,9.11E-01,2.98E-03,2.08E-05,66
+241,Group,241:Manufacture of basic iron and steel,Maximum Likelihood,90.60%,8.60%,0.80%,9.06E-01,3.07E-03,3.02E-05,66
+241,Group,241:Manufacture of basic iron and steel,High CO2,96.80%,3.00%,0.20%,9.68E-01,1.07E-03,7.55E-06,66
+241,Group,241:Manufacture of basic iron and steel,Low CO2,83.00%,16.40%,0.60%,8.30E-01,5.86E-03,2.26E-05,66
+241,Group,241:Manufacture of basic iron and steel,High CH4,83.10%,16.70%,0.20%,8.31E-01,5.96E-03,7.55E-06,66
+241,Group,241:Manufacture of basic iron and steel,Low CH4,96.80%,3.00%,0.20%,9.68E-01,1.07E-03,7.55E-06,66
+241,Group,241:Manufacture of basic iron and steel,High N2O,88.20%,7.80%,4.00%,8.82E-01,2.79E-03,1.51E-04,66
+241,Group,241:Manufacture of basic iron and steel,Low N2O,91.80%,8.20%,0.00%,9.18E-01,2.93E-03,0.00E+00,66
+242,Group,242:Manufacture of basic precious and other non-ferrous metals,Closed Geometric Mean,91.00%,8.00%,1.00%,9.10E-01,2.86E-03,3.77E-05,319
+242,Group,242:Manufacture of basic precious and other non-ferrous metals,Maximum Likelihood,90.30%,8.34%,1.36%,9.03E-01,2.98E-03,5.13E-05,319
+242,Group,242:Manufacture of basic precious and other non-ferrous metals,High CO2,97.50%,2.30%,0.20%,9.75E-01,8.21E-04,7.55E-06,319
+242,Group,242:Manufacture of basic precious and other non-ferrous metals,Low CO2,81.40%,17.40%,1.20%,8.14E-01,6.21E-03,4.53E-05,319
+242,Group,242:Manufacture of basic precious and other non-ferrous metals,High CH4,81.80%,17.80%,0.40%,8.18E-01,6.36E-03,1.51E-05,319
+242,Group,242:Manufacture of basic precious and other non-ferrous metals,Low CH4,97.20%,2.20%,0.60%,9.72E-01,7.86E-04,2.26E-05,319
+242,Group,242:Manufacture of basic precious and other non-ferrous metals,High N2O,86.70%,7.40%,5.90%,8.67E-01,2.64E-03,2.23E-04,319
+242,Group,242:Manufacture of basic precious and other non-ferrous metals,Low N2O,92.20%,7.80%,0.00%,9.22E-01,2.79E-03,0.00E+00,319
+251,Group,"251:Manufacture of structural metal products, tanks, reservoirs and steam generators",Closed Geometric Mean,89.50%,9.80%,0.70%,8.95E-01,3.50E-03,2.64E-05,26
+251,Group,"251:Manufacture of structural metal products, tanks, reservoirs and steam generators",Maximum Likelihood,89.40%,9.80%,0.80%,8.94E-01,3.50E-03,3.02E-05,26
+251,Group,"251:Manufacture of structural metal products, tanks, reservoirs and steam generators",High CO2,93.30%,6.30%,0.40%,9.33E-01,2.25E-03,1.51E-05,26
+251,Group,"251:Manufacture of structural metal products, tanks, reservoirs and steam generators",Low CO2,85.20%,14.00%,0.80%,8.52E-01,5.00E-03,3.02E-05,26
+251,Group,"251:Manufacture of structural metal products, tanks, reservoirs and steam generators",High CH4,85.30%,14.10%,0.60%,8.53E-01,5.04E-03,2.26E-05,26
+251,Group,"251:Manufacture of structural metal products, tanks, reservoirs and steam generators",Low CH4,93.20%,6.20%,0.60%,9.32E-01,2.21E-03,2.26E-05,26
+251,Group,"251:Manufacture of structural metal products, tanks, reservoirs and steam generators",High N2O,88.20%,9.60%,2.20%,8.82E-01,3.43E-03,8.30E-05,26
+251,Group,"251:Manufacture of structural metal products, tanks, reservoirs and steam generators",Low N2O,90.20%,9.80%,0.00%,9.02E-01,3.50E-03,0.00E+00,26
+259,Group,259:Manufacture of other fabricated metal products; metalworking service activit,Closed Geometric Mean,86.90%,12.30%,0.80%,8.69E-01,4.39E-03,3.02E-05,317
+259,Group,259:Manufacture of other fabricated metal products; metalworking service activit,Maximum Likelihood,85.80%,12.70%,1.50%,8.58E-01,4.54E-03,5.66E-05,317
+259,Group,259:Manufacture of other fabricated metal products; metalworking service activit,High CO2,97.00%,2.80%,0.20%,9.70E-01,1.00E-03,7.55E-06,317
+259,Group,259:Manufacture of other fabricated metal products; metalworking service activit,Low CO2,71.10%,28.70%,0.20%,7.11E-01,1.03E-02,7.55E-06,317
+259,Group,259:Manufacture of other fabricated metal products; metalworking service activit,High CH4,71.10%,28.70%,0.20%,7.11E-01,1.03E-02,7.55E-06,317
+259,Group,259:Manufacture of other fabricated metal products; metalworking service activit,Low CH4,97.00%,2.80%,0.20%,9.70E-01,1.00E-03,7.55E-06,317
+259,Group,259:Manufacture of other fabricated metal products; metalworking service activit,High N2O,81.00%,10.80%,8.20%,8.10E-01,3.86E-03,3.09E-04,317
+259,Group,259:Manufacture of other fabricated metal products; metalworking service activit,Low N2O,97.00%,3.00%,0.00%,9.70E-01,1.07E-03,0.00E+00,317
+271,Group,"271:Manufacture of electric motors, generators, transformers and electricity distribution and control apparatus",Closed Geometric Mean,89.40%,9.70%,0.90%,8.94E-01,3.46E-03,3.40E-05,33
+271,Group,"271:Manufacture of electric motors, generators, transformers and electricity distribution and control apparatus",Maximum Likelihood,89.30%,9.70%,1.00%,8.93E-01,3.46E-03,3.77E-05,33
+271,Group,"271:Manufacture of electric motors, generators, transformers and electricity distribution and control apparatus",High CO2,92.10%,7.30%,0.60%,9.21E-01,2.61E-03,2.26E-05,33
+271,Group,"271:Manufacture of electric motors, generators, transformers and electricity distribution and control apparatus",Low CO2,86.30%,12.50%,1.20%,8.63E-01,4.46E-03,4.53E-05,33
+271,Group,"271:Manufacture of electric motors, generators, transformers and electricity distribution and control apparatus",High CH4,86.50%,12.70%,0.80%,8.65E-01,4.54E-03,3.02E-05,33
+271,Group,"271:Manufacture of electric motors, generators, transformers and electricity distribution and control apparatus",Low CH4,91.90%,7.10%,1.00%,9.19E-01,2.54E-03,3.77E-05,33
+271,Group,"271:Manufacture of electric motors, generators, transformers and electricity distribution and control apparatus",High N2O,88.30%,9.60%,2.10%,8.83E-01,3.43E-03,7.92E-05,33
+271,Group,"271:Manufacture of electric motors, generators, transformers and electricity distribution and control apparatus",Low N2O,90.00%,9.80%,0.20%,9.00E-01,3.50E-03,7.55E-06,33
+272,Group,272:Manufacture of batteries and accumulators,Closed Geometric Mean,88.60%,10.50%,0.90%,8.86E-01,3.75E-03,3.40E-05,50
+272,Group,272:Manufacture of batteries and accumulators,Maximum Likelihood,88.50%,10.50%,1.00%,8.85E-01,3.75E-03,3.77E-05,50
+272,Group,272:Manufacture of batteries and accumulators,High CO2,92.40%,7.00%,0.60%,9.24E-01,2.50E-03,2.26E-05,50
+272,Group,272:Manufacture of batteries and accumulators,Low CO2,84.30%,14.50%,1.20%,8.43E-01,5.18E-03,4.53E-05,50
+272,Group,272:Manufacture of batteries and accumulators,High CH4,84.40%,14.80%,0.80%,8.44E-01,5.29E-03,3.02E-05,50
+272,Group,272:Manufacture of batteries and accumulators,Low CH4,92.30%,6.90%,0.80%,9.23E-01,2.46E-03,3.02E-05,50
+272,Group,272:Manufacture of batteries and accumulators,High N2O,87.20%,10.20%,2.60%,8.72E-01,3.64E-03,9.81E-05,50
+272,Group,272:Manufacture of batteries and accumulators,Low N2O,89.60%,10.40%,0.00%,8.96E-01,3.71E-03,0.00E+00,50
+279,Group,279:Manufacture of other electrical equipment,Closed Geometric Mean,83.60%,15.50%,0.90%,8.36E-01,5.54E-03,3.40E-05,43
+279,Group,279:Manufacture of other electrical equipment,Maximum Likelihood,81.30%,16.40%,2.30%,8.13E-01,5.86E-03,8.68E-05,43
+279,Group,279:Manufacture of other electrical equipment,High CO2,100.00%,0.00%,0.00%,1.00E+00,0.00E+00,0.00E+00,43
+279,Group,279:Manufacture of other electrical equipment,Low CO2,66.70%,33.30%,0.00%,6.67E-01,1.19E-02,0.00E+00,43
+279,Group,279:Manufacture of other electrical equipment,High CH4,66.70%,33.30%,0.00%,6.67E-01,1.19E-02,0.00E+00,43
+279,Group,279:Manufacture of other electrical equipment,Low CH4,99.80%,0.00%,0.20%,9.98E-01,0.00E+00,7.55E-06,43
+279,Group,279:Manufacture of other electrical equipment,High N2O,71.90%,12.00%,16.10%,7.19E-01,4.29E-03,6.08E-04,43
+279,Group,279:Manufacture of other electrical equipment,Low N2O,80.10%,19.90%,0.00%,8.01E-01,7.11E-03,0.00E+00,43
+1311,Class,1311:Preparation and spinning of textile fibres,Closed Geometric Mean,74.30%,13.70%,12.00%,7.43E-01,4.89E-03,4.53E-04,35
+1311,Class,1311:Preparation and spinning of textile fibres,Maximum Likelihood,68.10%,16.70%,15.20%,6.81E-01,5.96E-03,5.74E-04,35
+1311,Class,1311:Preparation and spinning of textile fibres,High CO2,99.80%,0.20%,0.00%,9.98E-01,7.14E-05,0.00E+00,35
+1311,Class,1311:Preparation and spinning of textile fibres,Low CO2,23.90%,44.00%,32.10%,2.39E-01,1.57E-02,1.21E-03,35
+1311,Class,1311:Preparation and spinning of textile fibres,High CH4,23.90%,42.90%,33.20%,2.39E-01,1.53E-02,1.25E-03,35
+1311,Class,1311:Preparation and spinning of textile fibres,Low CH4,93.20%,0.00%,6.80%,9.32E-01,0.00E+00,2.57E-04,35
+1311,Class,1311:Preparation and spinning of textile fibres,High N2O,67.40%,0.00%,32.60%,6.74E-01,0.00E+00,1.23E-03,35
+1311,Class,1311:Preparation and spinning of textile fibres,Low N2O,91.00%,9.00%,0.00%,9.10E-01,3.21E-03,0.00E+00,35
+1610,Class,1610:Sawmilling and planing of wood,Closed Geometric Mean,88.70%,9.85%,1.45%,8.87E-01,3.52E-03,5.47E-05,313
+1610,Class,1610:Sawmilling and planing of wood,Maximum Likelihood,88.20%,10.10%,1.70%,8.82E-01,3.61E-03,6.42E-05,313
+1610,Class,1610:Sawmilling and planing of wood,High CO2,95.20%,4.20%,0.60%,9.52E-01,1.50E-03,2.26E-05,313
+1610,Class,1610:Sawmilling and planing of wood,Low CO2,80.10%,17.80%,2.10%,8.01E-01,6.36E-03,7.92E-05,313
+1610,Class,1610:Sawmilling and planing of wood,High CH4,80.50%,18.50%,1.00%,8.05E-01,6.61E-03,3.77E-05,313
+1610,Class,1610:Sawmilling and planing of wood,Low CH4,94.80%,4.00%,1.20%,9.48E-01,1.43E-03,4.53E-05,313
+1610,Class,1610:Sawmilling and planing of wood,High N2O,84.90%,9.20%,5.90%,8.49E-01,3.29E-03,2.23E-04,313
+1610,Class,1610:Sawmilling and planing of wood,Low N2O,90.00%,10.00%,0.00%,9.00E-01,3.57E-03,0.00E+00,313
+1621,Class,1621:Manufacture of veneer sheets and wood-based panels,Closed Geometric Mean,88.30%,10.20%,1.50%,8.83E-01,3.64E-03,5.66E-05,87
+1621,Class,1621:Manufacture of veneer sheets and wood-based panels,Maximum Likelihood,87.70%,10.50%,1.80%,8.77E-01,3.75E-03,6.79E-05,87
+1621,Class,1621:Manufacture of veneer sheets and wood-based panels,High CO2,95.00%,4.40%,0.60%,9.50E-01,1.57E-03,2.26E-05,87
+1621,Class,1621:Manufacture of veneer sheets and wood-based panels,Low CO2,79.50%,18.30%,2.20%,7.95E-01,6.54E-03,8.30E-05,87
+1621,Class,1621:Manufacture of veneer sheets and wood-based panels,High CH4,79.80%,19.00%,1.20%,7.98E-01,6.79E-03,4.53E-05,87
+1621,Class,1621:Manufacture of veneer sheets and wood-based panels,Low CH4,94.40%,4.20%,1.40%,9.44E-01,1.50E-03,5.28E-05,87
+1621,Class,1621:Manufacture of veneer sheets and wood-based panels,High N2O,84.40%,9.50%,6.10%,8.44E-01,3.39E-03,2.30E-04,87
+1621,Class,1621:Manufacture of veneer sheets and wood-based panels,Low N2O,90.00%,10.00%,0.00%,9.00E-01,3.57E-03,0.00E+00,87
+1622,Class,1622:Manufacture of builders' carpentry and joinery,Closed Geometric Mean,89.60%,9.40%,1.00%,8.96E-01,3.36E-03,3.77E-05,20
+1622,Class,1622:Manufacture of builders' carpentry and joinery,Maximum Likelihood,89.60%,9.40%,1.00%,8.96E-01,3.36E-03,3.77E-05,20
+1622,Class,1622:Manufacture of builders' carpentry and joinery,High CO2,92.30%,6.90%,0.80%,9.23E-01,2.46E-03,3.02E-05,20
+1622,Class,1622:Manufacture of builders' carpentry and joinery,Low CO2,86.60%,12.20%,1.20%,8.66E-01,4.36E-03,4.53E-05,20
+1622,Class,1622:Manufacture of builders' carpentry and joinery,High CH4,86.70%,12.30%,1.00%,8.67E-01,4.39E-03,3.77E-05,20
+1622,Class,1622:Manufacture of builders' carpentry and joinery,Low CH4,92.20%,6.80%,1.00%,9.22E-01,2.43E-03,3.77E-05,20
+1622,Class,1622:Manufacture of builders' carpentry and joinery,High N2O,88.60%,9.20%,2.20%,8.86E-01,3.29E-03,8.30E-05,20
+1622,Class,1622:Manufacture of builders' carpentry and joinery,Low N2O,90.40%,9.40%,0.20%,9.04E-01,3.36E-03,7.55E-06,20
+1701,Class,"1701:Manufacture of pulp, paper and paperboard",Closed Geometric Mean,87.70%,10.90%,1.40%,8.77E-01,3.89E-03,5.28E-05,117
+1701,Class,"1701:Manufacture of pulp, paper and paperboard",Maximum Likelihood,86.50%,11.50%,2.00%,8.65E-01,4.11E-03,7.55E-05,117
+1701,Class,"1701:Manufacture of pulp, paper and paperboard",High CO2,97.40%,2.40%,0.20%,9.74E-01,8.57E-04,7.55E-06,117
+1701,Class,"1701:Manufacture of pulp, paper and paperboard",Low CO2,72.80%,25.80%,1.40%,7.28E-01,9.21E-03,5.28E-05,117
+1701,Class,"1701:Manufacture of pulp, paper and paperboard",High CH4,73.30%,26.30%,0.40%,7.33E-01,9.39E-03,1.51E-05,117
+1701,Class,"1701:Manufacture of pulp, paper and paperboard",Low CH4,97.10%,2.30%,0.60%,9.71E-01,8.21E-04,2.26E-05,117
+1701,Class,"1701:Manufacture of pulp, paper and paperboard",High N2O,80.90%,9.40%,9.70%,8.09E-01,3.36E-03,3.66E-04,117
+1701,Class,"1701:Manufacture of pulp, paper and paperboard",Low N2O,89.60%,10.40%,0.00%,8.96E-01,3.71E-03,0.00E+00,117
+1702,Class,1702:Manufacture of corrugated paper and paperboard and of containers of paper a,Closed Geometric Mean,83.80%,14.30%,1.90%,8.38E-01,5.11E-03,7.17E-05,53
+1702,Class,1702:Manufacture of corrugated paper and paperboard and of containers of paper a,Maximum Likelihood,83.40%,14.40%,2.20%,8.34E-01,5.14E-03,8.30E-05,53
+1702,Class,1702:Manufacture of corrugated paper and paperboard and of containers of paper a,High CO2,91.50%,7.60%,0.90%,9.15E-01,2.71E-03,3.40E-05,53
+1702,Class,1702:Manufacture of corrugated paper and paperboard and of containers of paper a,Low CO2,74.60%,22.80%,2.60%,7.46E-01,8.14E-03,9.81E-05,53
+1702,Class,1702:Manufacture of corrugated paper and paperboard and of containers of paper a,High CH4,75.10%,23.50%,1.40%,7.51E-01,8.39E-03,5.28E-05,53
+1702,Class,1702:Manufacture of corrugated paper and paperboard and of containers of paper a,Low CH4,90.90%,7.30%,1.80%,9.09E-01,2.61E-03,6.79E-05,53
+1702,Class,1702:Manufacture of corrugated paper and paperboard and of containers of paper a,High N2O,80.00%,13.40%,6.60%,8.00E-01,4.79E-03,2.49E-04,53
+1702,Class,1702:Manufacture of corrugated paper and paperboard and of containers of paper a,Low N2O,85.70%,14.20%,0.10%,8.57E-01,5.07E-03,3.77E-06,53
+1920,Class,1920:Manufacture of refined petroleum products,Closed Geometric Mean,74.50%,25.40%,0.10%,7.45E-01,9.07E-03,3.77E-06,278
+1920,Class,1920:Manufacture of refined petroleum products,Maximum Likelihood,70.00%,27.50%,2.50%,7.00E-01,9.82E-03,9.43E-05,278
+1920,Class,1920:Manufacture of refined petroleum products,High CO2,100.00%,0.00%,0.00%,1.00E+00,0.00E+00,0.00E+00,278
+1920,Class,1920:Manufacture of refined petroleum products,Low CO2,41.70%,58.30%,0.00%,4.17E-01,2.08E-02,0.00E+00,278
+1920,Class,1920:Manufacture of refined petroleum products,High CH4,41.70%,58.30%,0.00%,4.17E-01,2.08E-02,0.00E+00,278
+1920,Class,1920:Manufacture of refined petroleum products,Low CH4,99.80%,0.00%,0.20%,9.98E-01,0.00E+00,7.55E-06,278
+1920,Class,1920:Manufacture of refined petroleum products,High N2O,50.80%,13.80%,35.40%,5.08E-01,4.93E-03,1.34E-03,278
+1920,Class,1920:Manufacture of refined petroleum products,Low N2O,79.80%,20.20%,0.00%,7.98E-01,7.21E-03,0.00E+00,278
+2011,Class,2011:Manufacture of basic chemicals,Closed Geometric Mean,88.30%,11.10%,0.60%,8.83E-01,3.96E-03,2.26E-05,1084
+2011,Class,2011:Manufacture of basic chemicals,Maximum Likelihood,85.70%,12.30%,2.00%,8.57E-01,4.39E-03,7.55E-05,1084
+2011,Class,2011:Manufacture of basic chemicals,High CO2,100.00%,0.00%,0.00%,1.00E+00,0.00E+00,0.00E+00,1084
+2011,Class,2011:Manufacture of basic chemicals,Low CO2,51.70%,0.00%,48.30%,5.17E-01,0.00E+00,1.82E-03,1084
+2011,Class,2011:Manufacture of basic chemicals,High CH4,55.40%,44.40%,0.20%,5.54E-01,1.59E-02,7.55E-06,1084
+2011,Class,2011:Manufacture of basic chemicals,Low CH4,99.80%,0.00%,0.20%,9.98E-01,0.00E+00,7.55E-06,1084
+2011,Class,2011:Manufacture of basic chemicals,High N2O,51.70%,0.00%,48.30%,5.17E-01,0.00E+00,1.82E-03,1084
+2011,Class,2011:Manufacture of basic chemicals,Low N2O,84.40%,15.60%,0.00%,8.44E-01,5.57E-03,0.00E+00,1084
+2012,Class,2012:Manufacture of fertilizers and nitrogen compounds,Closed Geometric Mean,87.30%,8.40%,4.30%,8.73E-01,3.00E-03,1.62E-04,121
+2012,Class,2012:Manufacture of fertilizers and nitrogen compounds,Maximum Likelihood,74.00%,14.90%,11.10%,7.40E-01,5.32E-03,4.19E-04,121
+2012,Class,2012:Manufacture of fertilizers and nitrogen compounds,High CO2,94.60%,5.40%,0.00%,9.46E-01,1.93E-03,0.00E+00,121
+2012,Class,2012:Manufacture of fertilizers and nitrogen compounds,Low CO2,15.30%,11.80%,72.90%,1.53E-01,4.21E-03,2.75E-03,121
+2012,Class,2012:Manufacture of fertilizers and nitrogen compounds,High CH4,79.20%,20.80%,0.00%,7.92E-01,7.43E-03,0.00E+00,121
+2012,Class,2012:Manufacture of fertilizers and nitrogen compounds,Low CH4,15.30%,11.80%,72.90%,1.53E-01,4.21E-03,2.75E-03,121
+2012,Class,2012:Manufacture of fertilizers and nitrogen compounds,High N2O,15.30%,11.80%,72.90%,1.53E-01,4.21E-03,2.75E-03,121
+2012,Class,2012:Manufacture of fertilizers and nitrogen compounds,Low N2O,92.70%,7.30%,0.00%,9.27E-01,2.61E-03,0.00E+00,121
+2013,Class,2013:Manufacture of plastics and synthetic rubber in primary forms,Closed Geometric Mean,84.70%,15.30%,0.00%,8.47E-01,5.46E-03,0.00E+00,139
+2013,Class,2013:Manufacture of plastics and synthetic rubber in primary forms,Maximum Likelihood,82.70%,16.60%,0.70%,8.27E-01,5.93E-03,2.64E-05,139
+2013,Class,2013:Manufacture of plastics and synthetic rubber in primary forms,High CO2,100.00%,0.00%,0.00%,1.00E+00,0.00E+00,0.00E+00,139
+2013,Class,2013:Manufacture of plastics and synthetic rubber in primary forms,Low CO2,75.00%,13.80%,11.20%,7.50E-01,4.93E-03,4.23E-04,139
+2013,Class,2013:Manufacture of plastics and synthetic rubber in primary forms,High CH4,74.10%,25.90%,0.00%,7.41E-01,9.25E-03,0.00E+00,139
+2013,Class,2013:Manufacture of plastics and synthetic rubber in primary forms,Low CH4,99.80%,0.00%,0.20%,9.98E-01,0.00E+00,7.55E-06,139
+2013,Class,2013:Manufacture of plastics and synthetic rubber in primary forms,High N2O,76.70%,12.00%,11.30%,7.67E-01,4.29E-03,4.26E-04,139
+2013,Class,2013:Manufacture of plastics and synthetic rubber in primary forms,Low N2O,76.40%,23.60%,0.00%,7.64E-01,8.43E-03,0.00E+00,139
+2021,Class,2021:Manufacture of pesticides and other agrochemical products,Closed Geometric Mean,87.20%,11.60%,1.20%,8.72E-01,4.14E-03,4.53E-05,96
+2021,Class,2021:Manufacture of pesticides and other agrochemical products,Maximum Likelihood,85.90%,12.10%,2.00%,8.59E-01,4.32E-03,7.55E-05,96
+2021,Class,2021:Manufacture of pesticides and other agrochemical products,High CO2,97.70%,2.10%,0.20%,9.77E-01,7.50E-04,7.55E-06,96
+2021,Class,2021:Manufacture of pesticides and other agrochemical products,Low CO2,70.40%,29.00%,0.60%,7.04E-01,1.04E-02,2.26E-05,96
+2021,Class,2021:Manufacture of pesticides and other agrochemical products,High CH4,70.50%,29.30%,0.20%,7.05E-01,1.05E-02,7.55E-06,96
+2021,Class,2021:Manufacture of pesticides and other agrochemical products,Low CH4,97.70%,2.10%,0.20%,9.77E-01,7.50E-04,7.55E-06,96
+2021,Class,2021:Manufacture of pesticides and other agrochemical products,High N2O,79.80%,9.80%,10.40%,7.98E-01,3.50E-03,3.92E-04,96
+2021,Class,2021:Manufacture of pesticides and other agrochemical products,Low N2O,81.00%,19.00%,0.00%,8.10E-01,6.79E-03,0.00E+00,96
+2022,Class,"2022:Manufacture of paints, varnishes and similar coatings, printing ink and mastics",Closed Geometric Mean,89.70%,9.10%,1.20%,8.97E-01,3.25E-03,4.53E-05,24
+2022,Class,"2022:Manufacture of paints, varnishes and similar coatings, printing ink and mastics",Maximum Likelihood,89.00%,9.40%,1.60%,8.90E-01,3.36E-03,6.04E-05,24
+2022,Class,"2022:Manufacture of paints, varnishes and similar coatings, printing ink and mastics",High CO2,96.60%,3.20%,0.20%,9.66E-01,1.14E-03,7.55E-06,24
+2022,Class,"2022:Manufacture of paints, varnishes and similar coatings, printing ink and mastics",Low CO2,80.00%,18.40%,1.60%,8.00E-01,6.57E-03,6.04E-05,24
+2022,Class,"2022:Manufacture of paints, varnishes and similar coatings, printing ink and mastics",High CH4,80.30%,18.90%,0.80%,8.03E-01,6.75E-03,3.02E-05,24
+2022,Class,"2022:Manufacture of paints, varnishes and similar coatings, printing ink and mastics",Low CH4,96.20%,3.00%,0.80%,9.62E-01,1.07E-03,3.02E-05,24
+2022,Class,"2022:Manufacture of paints, varnishes and similar coatings, printing ink and mastics",High N2O,85.40%,8.40%,6.20%,8.54E-01,3.00E-03,2.34E-04,24
+2022,Class,"2022:Manufacture of paints, varnishes and similar coatings, printing ink and mastics",Low N2O,91.20%,8.80%,0.00%,9.12E-01,3.14E-03,0.00E+00,24
+2023,Class,"2023:Manufacture of soap and detergents, cleaning and polishing preparations, pe",Closed Geometric Mean,89.20%,9.20%,1.60%,8.92E-01,3.29E-03,6.04E-05,64
+2023,Class,"2023:Manufacture of soap and detergents, cleaning and polishing preparations, pe",Maximum Likelihood,87.30%,10.00%,2.70%,8.73E-01,3.57E-03,1.02E-04,64
+2023,Class,"2023:Manufacture of soap and detergents, cleaning and polishing preparations, pe",High CO2,99.20%,0.60%,0.20%,9.92E-01,2.14E-04,7.55E-06,64
+2023,Class,"2023:Manufacture of soap and detergents, cleaning and polishing preparations, pe",Low CO2,70.00%,29.00%,1.00%,7.00E-01,1.04E-02,3.77E-05,64
+2023,Class,"2023:Manufacture of soap and detergents, cleaning and polishing preparations, pe",High CH4,70.20%,29.60%,0.20%,7.02E-01,1.06E-02,7.55E-06,64
+2023,Class,"2023:Manufacture of soap and detergents, cleaning and polishing preparations, pe",Low CH4,99.00%,0.60%,0.40%,9.90E-01,2.14E-04,1.51E-05,64
+2023,Class,"2023:Manufacture of soap and detergents, cleaning and polishing preparations, pe",High N2O,78.80%,7.10%,14.10%,7.88E-01,2.54E-03,5.32E-04,64
+2023,Class,"2023:Manufacture of soap and detergents, cleaning and polishing preparations, pe",Low N2O,98.10%,1.90%,0.00%,9.81E-01,6.79E-04,0.00E+00,64
+2029,Class,2029:Manufacture of other chemical products n.e.c.,Closed Geometric Mean,88.60%,10.30%,1.10%,8.86E-01,3.68E-03,4.15E-05,38
+2029,Class,2029:Manufacture of other chemical products n.e.c.,Maximum Likelihood,87.00%,11.00%,2.00%,8.70E-01,3.93E-03,7.55E-05,38
+2029,Class,2029:Manufacture of other chemical products n.e.c.,High CO2,99.20%,0.80%,0.00%,9.92E-01,2.86E-04,0.00E+00,38
+2029,Class,2029:Manufacture of other chemical products n.e.c.,Low CO2,80.50%,8.20%,11.30%,8.05E-01,2.93E-03,4.26E-04,38
+2029,Class,2029:Manufacture of other chemical products n.e.c.,High CH4,66.70%,33.30%,0.00%,6.67E-01,1.19E-02,0.00E+00,38
+2029,Class,2029:Manufacture of other chemical products n.e.c.,Low CH4,99.20%,0.80%,0.00%,9.92E-01,2.86E-04,0.00E+00,38
+2029,Class,2029:Manufacture of other chemical products n.e.c.,High N2O,80.30%,8.40%,11.30%,8.03E-01,3.00E-03,4.26E-04,38
+2029,Class,2029:Manufacture of other chemical products n.e.c.,Low N2O,91.00%,9.00%,0.00%,9.10E-01,3.21E-03,0.00E+00,38
+2220,Class,2220:Manufacture of plastics products,Closed Geometric Mean,87.90%,11.80%,0.30%,8.79E-01,4.21E-03,1.13E-05,69
+2220,Class,2220:Manufacture of plastics products,Maximum Likelihood,86.70%,12.40%,0.90%,8.67E-01,4.43E-03,3.40E-05,69
+2220,Class,2220:Manufacture of plastics products,High CO2,100.00%,0.00%,0.00%,1.00E+00,0.00E+00,0.00E+00,69
+2220,Class,2220:Manufacture of plastics products,Low CO2,75.80%,24.20%,0.00%,7.58E-01,8.64E-03,0.00E+00,69
+2220,Class,2220:Manufacture of plastics products,High CH4,75.80%,24.20%,0.00%,7.58E-01,8.64E-03,0.00E+00,69
+2220,Class,2220:Manufacture of plastics products,Low CH4,99.80%,0.00%,0.20%,9.98E-01,0.00E+00,7.55E-06,69
+2220,Class,2220:Manufacture of plastics products,High N2O,82.00%,10.20%,7.80%,8.20E-01,3.64E-03,2.94E-04,69
+2220,Class,2220:Manufacture of plastics products,Low N2O,81.40%,18.60%,0.00%,8.14E-01,6.64E-03,0.00E+00,69
+2310,Class,2310:Manufacture of glass and glass products,Closed Geometric Mean,91.10%,8.30%,0.60%,9.11E-01,2.96E-03,2.26E-05,41
+2310,Class,2310:Manufacture of glass and glass products,Maximum Likelihood,90.60%,8.50%,0.90%,9.06E-01,3.04E-03,3.40E-05,41
+2310,Class,2310:Manufacture of glass and glass products,High CO2,96.70%,3.10%,0.20%,9.67E-01,1.11E-03,7.55E-06,41
+2310,Class,2310:Manufacture of glass and glass products,Low CO2,83.30%,16.10%,0.60%,8.33E-01,5.75E-03,2.26E-05,41
+2310,Class,2310:Manufacture of glass and glass products,High CH4,83.50%,16.30%,0.20%,8.35E-01,5.82E-03,7.55E-06,41
+2310,Class,2310:Manufacture of glass and glass products,Low CH4,96.50%,3.10%,0.40%,9.65E-01,1.11E-03,1.51E-05,41
+2310,Class,2310:Manufacture of glass and glass products,High N2O,88.30%,7.80%,3.90%,8.83E-01,2.79E-03,1.47E-04,41
+2310,Class,2310:Manufacture of glass and glass products,Low N2O,91.80%,8.20%,0.00%,9.18E-01,2.93E-03,0.00E+00,41
+2394,Class,"2394:Manufacture of cement, lime and plaster",Closed Geometric Mean,96.70%,3.20%,0.10%,9.67E-01,1.14E-03,3.77E-06,117
+2394,Class,"2394:Manufacture of cement, lime and plaster",Maximum Likelihood,95.40%,4.00%,0.60%,9.54E-01,1.43E-03,2.26E-05,117
+2394,Class,"2394:Manufacture of cement, lime and plaster",High CO2,100.00%,0.00%,0.00%,1.00E+00,0.00E+00,0.00E+00,117
+2394,Class,"2394:Manufacture of cement, lime and plaster",Low CO2,86.30%,12.40%,1.30%,8.63E-01,4.43E-03,4.91E-05,117
+2394,Class,"2394:Manufacture of cement, lime and plaster",High CH4,86.30%,12.40%,1.30%,8.63E-01,4.43E-03,4.91E-05,117
+2394,Class,"2394:Manufacture of cement, lime and plaster",Low CH4,99.80%,0.00%,0.20%,9.98E-01,0.00E+00,7.55E-06,117
+2394,Class,"2394:Manufacture of cement, lime and plaster",High N2O,91.60%,2.20%,6.20%,9.16E-01,7.86E-04,2.34E-04,117
+2394,Class,"2394:Manufacture of cement, lime and plaster",Low N2O,95.90%,4.10%,0.00%,9.59E-01,1.46E-03,0.00E+00,117
+2395,Class,"2395:Manufacture of articles of concrete, cement and plaster",Closed Geometric Mean,96.00%,3.70%,0.30%,9.60E-01,1.32E-03,1.13E-05,131
+2395,Class,"2395:Manufacture of articles of concrete, cement and plaster",Maximum Likelihood,95.50%,4.00%,0.50%,9.55E-01,1.43E-03,1.89E-05,131
+2395,Class,"2395:Manufacture of articles of concrete, cement and plaster",High CO2,99.70%,0.30%,0.00%,9.97E-01,1.07E-04,0.00E+00,131
+2395,Class,"2395:Manufacture of articles of concrete, cement and plaster",Low CO2,87.30%,12.70%,0.00%,8.73E-01,4.54E-03,0.00E+00,131
+2395,Class,"2395:Manufacture of articles of concrete, cement and plaster",High CH4,87.30%,12.70%,0.00%,8.73E-01,4.54E-03,0.00E+00,131
+2395,Class,"2395:Manufacture of articles of concrete, cement and plaster",Low CH4,99.70%,0.30%,0.00%,9.97E-01,1.07E-04,0.00E+00,131
+2395,Class,"2395:Manufacture of articles of concrete, cement and plaster",High N2O,93.50%,3.40%,3.10%,9.35E-01,1.21E-03,1.17E-04,131
+2395,Class,"2395:Manufacture of articles of concrete, cement and plaster",Low N2O,87.30%,12.70%,0.00%,8.73E-01,4.54E-03,0.00E+00,131
+2399,Class,2399:Manufacture of other non-metallic mineral products n.e.c.,Closed Geometric Mean,90.50%,9.40%,0.10%,9.05E-01,3.36E-03,3.77E-06,54
+2399,Class,2399:Manufacture of other non-metallic mineral products n.e.c.,Maximum Likelihood,85.40%,12.70%,1.90%,8.54E-01,4.54E-03,7.17E-05,54
+2399,Class,2399:Manufacture of other non-metallic mineral products n.e.c.,High CO2,99.80%,0.00%,0.20%,9.98E-01,0.00E+00,7.55E-06,54
+2399,Class,2399:Manufacture of other non-metallic mineral products n.e.c.,Low CO2,48.30%,51.60%,0.10%,4.83E-01,1.84E-02,3.77E-06,54
+2399,Class,2399:Manufacture of other non-metallic mineral products n.e.c.,High CH4,48.30%,51.60%,0.10%,4.83E-01,1.84E-02,3.77E-06,54
+2399,Class,2399:Manufacture of other non-metallic mineral products n.e.c.,Low CH4,99.80%,0.00%,0.20%,9.98E-01,0.00E+00,7.55E-06,54
+2399,Class,2399:Manufacture of other non-metallic mineral products n.e.c.,High N2O,89.10%,10.70%,0.20%,8.91E-01,3.82E-03,7.55E-06,54
+2399,Class,2399:Manufacture of other non-metallic mineral products n.e.c.,Low N2O,99.70%,0.10%,0.20%,9.97E-01,3.57E-05,7.55E-06,54
+2410,Class,2410:Manufacture of basic iron and steel,Closed Geometric Mean,91.10%,8.35%,0.55%,9.11E-01,2.98E-03,2.08E-05,66
+2410,Class,2410:Manufacture of basic iron and steel,Maximum Likelihood,90.60%,8.60%,0.80%,9.06E-01,3.07E-03,3.02E-05,66
+2410,Class,2410:Manufacture of basic iron and steel,High CO2,96.80%,3.00%,0.20%,9.68E-01,1.07E-03,7.55E-06,66
+2410,Class,2410:Manufacture of basic iron and steel,Low CO2,83.00%,16.40%,0.60%,8.30E-01,5.86E-03,2.26E-05,66
+2410,Class,2410:Manufacture of basic iron and steel,High CH4,83.10%,16.70%,0.20%,8.31E-01,5.96E-03,7.55E-06,66
+2410,Class,2410:Manufacture of basic iron and steel,Low CH4,96.80%,3.00%,0.20%,9.68E-01,1.07E-03,7.55E-06,66
+2410,Class,2410:Manufacture of basic iron and steel,High N2O,88.20%,7.80%,4.00%,8.82E-01,2.79E-03,1.51E-04,66
+2410,Class,2410:Manufacture of basic iron and steel,Low N2O,91.80%,8.20%,0.00%,9.18E-01,2.93E-03,0.00E+00,66
+2420,Class,2420:Manufacture of basic precious and other non-ferrous metals,Closed Geometric Mean,91.00%,8.00%,1.00%,9.10E-01,2.86E-03,3.77E-05,317
+2420,Class,2420:Manufacture of basic precious and other non-ferrous metals,Maximum Likelihood,90.30%,8.34%,1.36%,9.03E-01,2.98E-03,5.13E-05,317
+2420,Class,2420:Manufacture of basic precious and other non-ferrous metals,High CO2,97.50%,2.30%,0.20%,9.75E-01,8.21E-04,7.55E-06,317
+2420,Class,2420:Manufacture of basic precious and other non-ferrous metals,Low CO2,81.40%,17.40%,1.20%,8.14E-01,6.21E-03,4.53E-05,317
+2420,Class,2420:Manufacture of basic precious and other non-ferrous metals,High CH4,81.80%,17.80%,0.40%,8.18E-01,6.36E-03,1.51E-05,317
+2420,Class,2420:Manufacture of basic precious and other non-ferrous metals,Low CH4,97.20%,2.20%,0.60%,9.72E-01,7.86E-04,2.26E-05,317
+2420,Class,2420:Manufacture of basic precious and other non-ferrous metals,High N2O,86.80%,7.20%,6.00%,8.68E-01,2.57E-03,2.26E-04,317
+2420,Class,2420:Manufacture of basic precious and other non-ferrous metals,Low N2O,92.20%,7.80%,0.00%,9.22E-01,2.79E-03,0.00E+00,317
+2591,Class,"2591:Forging, pressing, stamping and roll-forming of metal; powder metallurgy",Closed Geometric Mean,84.90%,14.30%,0.80%,8.49E-01,5.11E-03,3.02E-05,78
+2591,Class,"2591:Forging, pressing, stamping and roll-forming of metal; powder metallurgy",Maximum Likelihood,83.50%,14.90%,1.60%,8.35E-01,5.32E-03,6.04E-05,78
+2591,Class,"2591:Forging, pressing, stamping and roll-forming of metal; powder metallurgy",High CO2,99.20%,0.80%,0.00%,9.92E-01,2.86E-04,0.00E+00,78
+2591,Class,"2591:Forging, pressing, stamping and roll-forming of metal; powder metallurgy",Low CO2,52.60%,47.40%,0.00%,5.26E-01,1.69E-02,0.00E+00,78
+2591,Class,"2591:Forging, pressing, stamping and roll-forming of metal; powder metallurgy",High CH4,52.60%,47.40%,0.00%,5.26E-01,1.69E-02,0.00E+00,78
+2591,Class,"2591:Forging, pressing, stamping and roll-forming of metal; powder metallurgy",Low CH4,99.20%,0.80%,0.00%,9.92E-01,2.86E-04,0.00E+00,78
+2591,Class,"2591:Forging, pressing, stamping and roll-forming of metal; powder metallurgy",High N2O,77.70%,12.20%,10.10%,7.77E-01,4.36E-03,3.81E-04,78
+2591,Class,"2591:Forging, pressing, stamping and roll-forming of metal; powder metallurgy",Low N2O,90.30%,9.70%,0.00%,9.03E-01,3.46E-03,0.00E+00,78
+2592,Class,2592:Treatment and coating of metals; machining,Closed Geometric Mean,87.60%,11.50%,0.90%,8.76E-01,4.11E-03,3.40E-05,208
+2592,Class,2592:Treatment and coating of metals; machining,Maximum Likelihood,87.00%,11.70%,1.30%,8.70E-01,4.18E-03,4.91E-05,208
+2592,Class,2592:Treatment and coating of metals; machining,High CO2,95.70%,4.10%,0.20%,9.57E-01,1.46E-03,7.55E-06,208
+2592,Class,2592:Treatment and coating of metals; machining,Low CO2,76.60%,22.40%,1.00%,7.66E-01,8.00E-03,3.77E-05,208
+2592,Class,2592:Treatment and coating of metals; machining,High CH4,76.80%,22.80%,0.40%,7.68E-01,8.14E-03,1.51E-05,208
+2592,Class,2592:Treatment and coating of metals; machining,Low CH4,95.60%,4.00%,0.40%,9.56E-01,1.43E-03,1.51E-05,208
+2592,Class,2592:Treatment and coating of metals; machining,High N2O,83.40%,10.60%,6.00%,8.34E-01,3.79E-03,2.26E-04,208
+2592,Class,2592:Treatment and coating of metals; machining,Low N2O,88.80%,11.20%,0.00%,8.88E-01,4.00E-03,0.00E+00,208
+2710,Class,"2710:Manufacture of electric motors, generators, transformers and electricity di",Closed Geometric Mean,89.40%,9.70%,0.90%,8.94E-01,3.46E-03,3.40E-05,33
+2710,Class,"2710:Manufacture of electric motors, generators, transformers and electricity di",Maximum Likelihood,89.30%,9.70%,1.00%,8.93E-01,3.46E-03,3.77E-05,33
+2710,Class,"2710:Manufacture of electric motors, generators, transformers and electricity di",High CO2,92.10%,7.30%,0.60%,9.21E-01,2.61E-03,2.26E-05,33
+2710,Class,"2710:Manufacture of electric motors, generators, transformers and electricity di",Low CO2,86.30%,12.50%,1.20%,8.63E-01,4.46E-03,4.53E-05,33
+2710,Class,"2710:Manufacture of electric motors, generators, transformers and electricity di",High CH4,86.50%,12.70%,0.80%,8.65E-01,4.54E-03,3.02E-05,33
+2710,Class,"2710:Manufacture of electric motors, generators, transformers and electricity di",Low CH4,91.90%,7.10%,1.00%,9.19E-01,2.54E-03,3.77E-05,33
+2710,Class,"2710:Manufacture of electric motors, generators, transformers and electricity di",High N2O,88.30%,9.60%,2.10%,8.83E-01,3.43E-03,7.92E-05,33
+2710,Class,"2710:Manufacture of electric motors, generators, transformers and electricity di",Low N2O,90.00%,9.80%,0.20%,9.00E-01,3.50E-03,7.55E-06,33
+2720,Class,2720:Manufacture of batteries and accumulators,Closed Geometric Mean,88.60%,10.50%,0.90%,8.86E-01,3.75E-03,3.40E-05,50
+2720,Class,2720:Manufacture of batteries and accumulators,Maximum Likelihood,88.50%,10.50%,1.00%,8.85E-01,3.75E-03,3.77E-05,50
+2720,Class,2720:Manufacture of batteries and accumulators,High CO2,92.40%,7.00%,0.60%,9.24E-01,2.50E-03,2.26E-05,50
+2720,Class,2720:Manufacture of batteries and accumulators,Low CO2,84.30%,14.50%,1.20%,8.43E-01,5.18E-03,4.53E-05,50
+2720,Class,2720:Manufacture of batteries and accumulators,High CH4,84.40%,14.80%,0.80%,8.44E-01,5.29E-03,3.02E-05,50
+2720,Class,2720:Manufacture of batteries and accumulators,Low CH4,92.30%,6.90%,0.80%,9.23E-01,2.46E-03,3.02E-05,50
+2720,Class,2720:Manufacture of batteries and accumulators,High N2O,87.20%,10.20%,2.60%,8.72E-01,3.64E-03,9.81E-05,50
+2720,Class,2720:Manufacture of batteries and accumulators,Low N2O,89.60%,10.40%,0.00%,8.96E-01,3.71E-03,0.00E+00,50
+2790,Class,2790:Manufacture of other electrical equipment,Closed Geometric Mean,83.60%,15.50%,0.90%,8.36E-01,5.54E-03,3.40E-05,43
+2790,Class,2790:Manufacture of other electrical equipment,Maximum Likelihood,81.30%,16.40%,2.30%,8.13E-01,5.86E-03,8.68E-05,43
+2790,Class,2790:Manufacture of other electrical equipment,High CO2,100.00%,0.00%,0.00%,1.00E+00,0.00E+00,0.00E+00,43
+2790,Class,2790:Manufacture of other electrical equipment,Low CO2,66.70%,33.30%,0.00%,6.67E-01,1.19E-02,0.00E+00,43
+2790,Class,2790:Manufacture of other electrical equipment,High CH4,66.70%,33.30%,0.00%,6.67E-01,1.19E-02,0.00E+00,43
+2790,Class,2790:Manufacture of other electrical equipment,Low CH4,99.80%,0.00%,0.20%,9.98E-01,0.00E+00,7.55E-06,43
+2790,Class,2790:Manufacture of other electrical equipment,High N2O,71.90%,12.00%,16.10%,7.19E-01,4.29E-03,6.08E-04,43
+2790,Class,2790:Manufacture of other electrical equipment,Low N2O,80.10%,19.90%,0.00%,8.01E-01,7.11E-03,0.00E+00,43
+CF,N/A,N/A,GWP,1,28,265,N/A,N/A,N/A,N/A

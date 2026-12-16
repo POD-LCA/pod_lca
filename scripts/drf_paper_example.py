@@ -37,7 +37,7 @@ from pod_lca.visualizer import MatplotlibPlotter
 # =================================
 bname = 'PODLCA Reference Building'
 btype = 'Commercial'
-location = Location.from_str("98126, Seattle")
+location = Location.from_US_zip("98126")
 built_year =  2030
 life_span = 60
 

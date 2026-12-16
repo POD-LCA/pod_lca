@@ -32,7 +32,7 @@ setup:
     WASTE_PROCESS_STAGES:
       Recycle: C3
       Compost: C3
-      Incinerate: C4
+      Incinerate: C3
       Landfill: C4
   impacts:
     IMPACT_SOURCE_DATABASE: 'FLCAC' # Options: 'FLCAC' or 'ecoinvent391' or 'BAFU'
@@ -151,7 +151,7 @@ file_paths:
     ASHRAE_SERVICE_LIFE: data/building_ashrae_service-life.csv
     RICS_WASTE_RATE: data/building_rics_waste-rate.csv
     ASHRAE_WASTE_RATE: data/building_ashrae_waste-rate.csv
-    DRF_CATEGORIES: data/buildings_podlca_drf-categoris.csv
+    DRF_CATEGORIES: data/buildings_podlca_drf-categories.csv
     EUI: data/building_podlca_eui.csv
     SAMPLE_BUILDING_STRUCTURES: data/buildings_podlca_sample-structures.csv
     IDF_IMPACT_DATA_PRODUCT_MAP: data/building_podlca_idf-to-database-material-mapping.csv
