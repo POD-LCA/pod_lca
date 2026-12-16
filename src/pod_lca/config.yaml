@@ -47,7 +47,6 @@ setup:
     BIOGENIC_MATERIAL_MOISTURE_CONTENT_DATABASE_HEADER: '%H2O (mass % moisture)'
   drf:
     IPCC_REPORT_VERSION: AR5
-    GHG_MIX_ESTIMATION: Closed Geometric Mean # Options: Maximum Likelihood, High/Low CO2/CH4/N2O
   operational:
     EPLUS_VERSION: '25.1.0' # Version of Energy + used in this release of POD_LCA
     TERRAIN: 'city'
