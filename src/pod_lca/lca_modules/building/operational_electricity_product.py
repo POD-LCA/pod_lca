@@ -232,7 +232,7 @@ class OperationalElectricityProduct:
             building.run_operational_energy_model()
             building.get_operational_energy_object().set_dirty(False)
 
-        annual_electricity_usage = building.get_operational_electricity_usasge(method,
+        annual_electricity_usage = building.get_operational_electricity_usage(method,
                                                                                summed_at='year', 
                                                                                group_by_category=True,
                                                                                group_by_zone=False,

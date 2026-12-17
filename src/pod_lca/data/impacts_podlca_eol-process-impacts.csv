@@ -1,4 +1,4 @@
-Process,Material,LCA Stage,Qty,Unit,GWP-fossil,AP,EP,ODP,POCP,NREF,CO2-fossil,CH4-fossil,N2O,Bio-based,% stored bioC emitted as CO2,% stored bioC emitted as CH4,Biogenic C temporal emission profile,Mineral C potential,EOL particle diameter max.,EOL exposure,Mineral C temporal emission profile
+Process,Material,LCA Stage,Qty,Unit,GWP-fossil,AP,EP,ODP,POCP,NREF,CO2,CH4,N2O,Bio-based,% stored bioC emitted as CO2,% stored bioC emitted as CH4,Biogenic C temporal emission profile,Mineral C potential,EOL particle diameter max.,EOL exposure,Mineral C temporal emission profile
 Incinerate,"Adhesives, sealants, and coatings",C3,1,kg,2.394682832,0.000179552,0.000413297,9.25643E-10,0.005852248,0.22121033,2.393095394,5.28267E-05,3.30719E-07,FALSE,---,---,---,FALSE,---,---,---
 Landfill,"Adhesives, sealants, and coatings",C4,1,kg,0.099780508,3.95853E-05,0.011202763,5.98525E-10,0.001046272,0.264997111,0.027385931,0.002580555,4.26392E-07,FALSE,---,---,---,FALSE,---,---,---
 Incinerate,Agricultural Residue (high lignin),C3,1,kg,0.06435052,0.000400689,0.000291147,1.28813E-09,0.010604203,0.486053835,0.060122304,0.000138961,8.74813E-07,TRUE,100%,0%,Pulse,FALSE,---,---,---

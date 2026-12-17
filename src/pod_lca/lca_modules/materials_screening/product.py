@@ -265,17 +265,33 @@ class Product(Master, ProductElectricityMixins, ProductTransportationMixins, Pro
             if self.get_density() is None or self.get_density_unit() is None:
                 return None
             else:
-                test_unit_mult, factor = (self.unit * self.get_density_unit()).simplify()
-                test_unit_div, factor = (self.unit / self.get_density_unit()).simplify()
+                test_unit_mult, mult_factor = (self.unit * self.get_density_unit()).simplify()
+                test_unit_div, div_factor = (self.unit / self.get_density_unit()).simplify()
                 if (test_unit_mult).get_qty_measured() == "mass":
-                    val = self.get_qty() * self.get_density() * factor
+                    val = self.get_qty() * self.get_density() * mult_factor
                     unit = test_unit_mult
                     return Quantity(val, unit)
                 elif (test_unit_div).get_qty_measured() == "mass":
-                    val = (self.get_qty() / self.get_density()) * factor
+                    val = (self.get_qty() / self.get_density()) * div_factor
                     unit = test_unit_div
                     return Quantity(val, unit)
                 else:
+                    thickness = self.get_thickness()
+                    thickness_unit = self.get_thickness_unit()
+                    if thickness is not None and thickness_unit is not None:
+                        volume = Quantity(self.get_qty(), self.get_unit()) * Quantity(
+                            thickness, thickness_unit
+                        )
+                        density = Quantity(self.get_density(), self.get_density_unit())
+    
+                        mass = volume * density
+                        if mass.unit.get_qty_measured() == "mass":
+                            return mass
+    
+                        mass = volume / density
+                        if mass.unit.get_qty_measured() == "mass":
+                            return mass
+    
                     return None
 
     def get_thickness(self):

@@ -491,8 +491,14 @@ class Material(Product):
             
         self.waste_obj = waste_obj
 
-        waste_produced_year = min(self.get_production_year() + self.get_service_life(), # end of material service life
-                            self.get_building().get_built_year() + self.get_building().get_life_span()) # end of building life span
+        building_end_year = self.get_building().get_built_year() + self.get_building().get_life_span()
+        if self.get_life_cycle_stage() == "B4":
+            waste_produced_year = min(
+                self.get_production_year() + self.get_service_life(),
+                building_end_year,
+            )
+        else:
+            waste_produced_year = building_end_year
         self.waste_obj.set_production_year(waste_produced_year)
 
         del eol_mix_data
