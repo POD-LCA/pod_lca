@@ -5,6 +5,8 @@ __license__ = "Modified BSD License"
 __email__ = "kiun@uw.edu"
 __version__ = "0.1.0"
 
+from copy import copy
+
 from ..impacts import Emissions
 from ..impacts import Impacts
 
@@ -28,7 +30,7 @@ class UseMixins:
         Returns
         -------
         ~pod_lca.impacts.Impacts or list of ~pod_lca.impacts.Impacts
-            B6 impacts of the building. List of impacts if objs is True.
+            B4 impacts of the building. List of impacts if objs is True.
         """
         impacts = [] if objs else Impacts.from_parent(self)
 
@@ -64,7 +66,7 @@ class UseMixins:
         Returns
         -------
         ~pod_lca.impacts.Emissions or list of ~pod_lca.impacts.Emissions
-            B6 emissions of the building. List of emissions if objs is True.
+            B4 emissions of the building. List of emissions if objs is True.
         """
         emissions = [] if objs else Emissions.from_parent(self)
 
@@ -73,18 +75,26 @@ class UseMixins:
                 replacements = material.get_replacement_materials()
                 if replacements is not None:
                     for replacement in replacements:
+                        replacement_emissions = [replacement.get_product_emissions(),
+                                                 *replacement.get_transportation_emissions(objs=True),
+                                                 *replacement.get_eol_emissions(objs=True),
+                                                 replacement.get_construction_emissions()]
+                        for emission in replacement_emissions:
+                            profile = emission.get_temporal_emission_profile()
+                            if profile is not None:
+                                profile.set_start(replacement.get_production_year())
+
                         if objs:
-                            replacement_emissions = [replacement.get_product_emissions(),
-                                                     *replacement.get_transportation_emissions(objs=True),
-                                                     *replacement.get_eol_emissions(objs=True),
-                                                     replacement.get_construction_emissions()]
-                            emissions.extend(replacement_emissions)
+                            for emission in replacement_emissions:
+                                output_emission = copy(emission)
+                                parent = emission.get_parent()
+                                output_parent = copy(parent if parent is not None else replacement)
+                                output_parent.life_cycle_stage = "B4"
+                                output_emission.set_parent(output_parent)
+                                emissions.append(output_emission)
                         else:
-                            replacement_emissions = (replacement.get_product_emissions() + 
-                                                    replacement.get_transportation_emissions() + 
-                                                    replacement.get_eol_emissions() + 
-                                                    replacement.get_construction_emissions())
-                            emissions += replacement_emissions
+                            for emission in replacement_emissions:
+                                emissions += emission
 
         return emissions
 
