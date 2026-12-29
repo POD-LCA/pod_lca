@@ -5,15 +5,18 @@ __license__ = "Modified BSD License"
 __email__ = "kiun@uw.edu"
 __version__ = "0.1.0"
 
+from copy import copy
 from math import isnan
 
 from ..carbon_storage import CarbonStorage
 from ..eol.waste import Waste
 from ..impacts import Emissions
 from ..impacts import Impacts
+from ..impacts import NormEmissionProfile
 from ..impacts import UniformEmissionProfile
 from ..materials_screening import Master
 from ..materials_screening import Product
+from ...units import KG_CARBON_DIOXIDE
 from ...units import KILOGRAM
 from ...units import UNITS_MAP
 from ...units import Quantity
@@ -128,6 +131,8 @@ class Material(Product):
         material = cls()
 
         material.set_name(other.get_name())
+        material.set_material_database_entry(other.get_material_database_entry())
+        material.variability_level = other.get_impact_variability_level()
         material.set_qty(Quantity(other.get_qty(), other.get_unit()))
         material.set_production_year(production_year)
 
@@ -388,10 +393,15 @@ class Material(Product):
         impacts = (self.get_product_impacts() + self.get_transportation_impacts() + self.get_eol_impacts()) * (self.get_waste_rate()/100)
         impacts.set_parent(self.construction_waste)
 
-        emissions = (self.get_product_emissions() + self.get_transportation_emissions() + self.get_eol_emissions()) * (self.get_waste_rate() / 100)
-        pulse = UniformEmissionProfile.unit_pulse(at=self.get_building().get_built_year())
-        emissions.set_temporal_emission_profile(pulse)
-        emissions.set_parent(self.construction_waste)
+        construction_emissions = self.get_construction_emissions(objs=True)
+        emissions = Emissions.from_parent(self.construction_waste)
+        for emission in construction_emissions:
+            emissions += emission
+        emissions.set_temporal_emission_profile(
+            UniformEmissionProfile.unit_pulse(
+                at=self.get_building().get_built_year()
+            )
+        )
 
         self.construction_waste.impacts = impacts
         self.construction_waste.emissions = emissions
@@ -762,17 +772,121 @@ class Material(Product):
         ~pod_lca.impacts.Impacts
             A1-A3 impacts of the material.
         """
-        return self.get_impacts()
+        impacts = copy(self.get_impacts())
+        carbon_storage = self.get_carbon_storage()
+        total_gwp_category = config["setup"]["impacts"][
+            "ALL_CARBON_STORAGE_EFFECTS_IMPACT_CATEGORY"
+        ]
+        biogenic_gwp_category = config["setup"]["impacts"][
+            "BIOGENIC_CARBON_STORAGE_EFFECTS_IMPACT_CATEGORY"
+        ]
+        database_gwp = impacts.get_record(total_gwp_category)
+        if carbon_storage.get_biogenic_carbon_storage_potential():
+            biogenic_carbon_effect = carbon_storage.get_biogenic_carbon_storage_qty(
+                KG_CARBON_DIOXIDE
+            )
+            impacts.update_qty(
+                {
+                    total_gwp_category: database_gwp - biogenic_carbon_effect,
+                    "GWP_fossil": database_gwp,
+                    biogenic_gwp_category: -biogenic_carbon_effect,
+                }
+            )
+        else:
+            impacts.update_qty(
+                {
+                    "GWP_fossil": database_gwp
+                    - impacts.get_record(biogenic_gwp_category)
+                    - impacts.get_record("GWP_luluc")
+                }
+            )
 
-    def get_product_emissions(self):
+        return impacts
+
+    def get_product_emissions(self, objs=False):
         """ Get A1-A3 emissions of the material.
+
+        Parameters
+        ----------
+        objs : bool, optional
+            If True, return separate emissions records. If False, return one
+            emissions object with the records summed. Default is False.
         
         Returns
         -------
-        ~pod_lca.impacts.Emissions
-            A1-A3 emissions of the material.
-        """        
-        return self.get_emissions()
+        ~pod_lca.impacts.Emissions or list of ~pod_lca.impacts.Emissions
+            A1-A3 emissions, separate records if objs is True.
+        """
+        product_emissions = copy(self.get_emissions())
+        emissions = [product_emissions]
+        biogenic_carbon_effect = self.get_carbon_storage().get_biogenic_carbon_storage_qty(
+            KG_CARBON_DIOXIDE
+        )
+        if biogenic_carbon_effect:
+            biogenic_carbon_removal = Emissions.from_parent(self)
+            biogenic_carbon_removal.update_qty(
+                {"CO2": -biogenic_carbon_effect}
+            )
+            production_year = self.get_production_year()
+            temporality = config["setup"]["impacts"][
+                "BIOMASS_GROWTH_MODEL_TEMPORALITY"
+            ]
+            if temporality == "Pulse":
+                temporal_emission_profile = UniformEmissionProfile.unit_pulse(
+                    at=production_year
+                )
+            elif temporality in {"Growth", "Regrowth"}:
+                data_entry = self.get_data_from_database(
+                    self.get_material_database_entry()
+                )
+                growth_model_header = config["setup"]["impacts"][
+                    "BIOGENIC_MATERIAL_GROWTH_MODEL_DATABASE_HEADER"
+                ]
+                rotation_period_header = config["setup"]["impacts"][
+                    "BIOGENIC_MATERIAL_ROTATION_PERIOD_DATABASE_HEADER"
+                ]
+                growth_model = data_entry[growth_model_header]
+                if not isinstance(growth_model, str) or growth_model.strip().lower() != "normal":
+                    raise ValueError(
+                        f"Biogenic growth model '{growth_model}' is not recognized "
+                        f"for material '{self.get_material_database_entry()}'."
+                    )
+
+                rotation_period = data_entry[rotation_period_header]
+                if not isinstance(rotation_period, (int, float)) or rotation_period <= 0:
+                    raise ValueError(
+                        f"Biogenic rotation period '{rotation_period}' is invalid "
+                        f"for material '{self.get_material_database_entry()}'."
+                    )
+
+                profile_start = (
+                    production_year - rotation_period
+                    if temporality == "Growth"
+                    else production_year
+                )
+                temporal_emission_profile = NormEmissionProfile.from_range(
+                    start=profile_start,
+                    range=rotation_period,
+                    name="Biomass growth",
+                )
+            else:
+                raise ValueError(
+                    f"Biomass growth model temporality '{temporality}' is not recognized."
+                )
+
+            biogenic_carbon_removal.set_temporal_emission_profile(
+                temporal_emission_profile
+            )
+            emissions.append(biogenic_carbon_removal)
+
+        if objs:
+            return emissions
+
+        total_emissions = emissions[0]
+        for emission in emissions[1:]:
+            total_emissions += emission
+
+        return total_emissions
 
     def get_transportation_impacts(self, objs=False):
         """ Get A4 impacts of the material.
@@ -935,17 +1049,63 @@ class Material(Product):
         self.set_construction_waste_product()
         return self.construction_waste.impacts
 
-    def get_construction_emissions(self):
+    def get_construction_emissions(self, objs=False):
         """ Get A5 impacts of the building.
+
+        Parameters
+        ----------
+        objs : bool, optional
+            If True, return separate emissions records. If False, return one
+            emissions object with the records summed. Default is False.
 
         Returns
         -------
-        ~pod_lca.impacts.Emissions
-            A4-A5 emissions of the building.
+        ~pod_lca.impacts.Emissions or list of ~pod_lca.impacts.Emissions
+            A5 emissions; separate records if objs is True.
         """
-        self.set_construction_waste_product()
-        return self.construction_waste.emissions
-    
+        if not objs:
+            self.set_construction_waste_product()
+            return self.construction_waste.emissions
+
+        if self.construction_waste is None:
+            self.construction_waste = Master()
+            self.construction_waste.set_name("construction waste of " + self.get_name())
+            self.construction_waste.set_life_cycle_stage('A5')
+
+        waste_rate = self.get_waste_rate() / 100
+        production_year = self.get_building().get_built_year()
+        pulse = UniformEmissionProfile.unit_pulse(at=production_year)
+
+        fossil_emissions = Emissions.from_parent(self.construction_waste)
+        product_emissions = self.get_product_emissions(objs=True)
+        fossil_emissions += product_emissions[0] * waste_rate
+        for emission in self.get_transportation_emissions(objs=True):
+            fossil_emissions += emission * waste_rate
+        if self.get_waste_product() is not None:
+            for emission in self.get_waste_product().get_fossil_emissions():
+                fossil_emissions += emission * waste_rate
+        fossil_emissions.set_temporal_emission_profile(pulse)
+
+        construction_emissions = [fossil_emissions]
+
+        for removal_emission in product_emissions[1:]:
+            biogenic_emission = copy(removal_emission) * waste_rate
+            biogenic_emission.set_parent(self.construction_waste)
+            construction_emissions.append(biogenic_emission)
+
+        if self.get_waste_product() is not None:
+            for emission in self.get_waste_product().get_biogenic_emissions():
+                biogenic_emission = copy(emission) * waste_rate
+                profile = biogenic_emission.get_temporal_emission_profile()
+                if profile is not None:
+                    profile = copy(profile)
+                    profile.set_start(production_year)
+                    biogenic_emission.set_temporal_emission_profile(profile)
+                biogenic_emission.set_parent(self.construction_waste)
+                construction_emissions.append(biogenic_emission)
+
+        return construction_emissions
+
     def get_replacement_impacts(self, objs=False):
         """ Get B6 impacts of the building.
 

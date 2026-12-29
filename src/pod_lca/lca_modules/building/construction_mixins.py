@@ -111,7 +111,7 @@ class ConstructionMixins:
         for assembly in self.get_assemblies():
             for material in assembly.get_materials():
                 if objs:
-                    emissions.extend(material.get_construction_emissions_records())
+                    emissions.extend(material.get_construction_emissions(objs=True))
                 else:
                     emissions += material.get_construction_emissions()
 
