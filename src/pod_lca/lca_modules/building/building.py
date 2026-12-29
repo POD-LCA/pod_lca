@@ -28,6 +28,7 @@ from ...units import WATT_HOUR
 from ...units import UNITS_MAP
 from ...utilities import DataImporter
 from ...utilities import ArrayMethods
+from ...utilities import config
 
 
 class Building (TemplateModels, DataMixins, EndOfLifeMixins, OperationalMixins, UseMixins, ConstructionMixins, TransportationMixins, ProductScopeMixins, EnvelopeMixins):
@@ -773,7 +774,7 @@ class Building (TemplateModels, DataMixins, EndOfLifeMixins, OperationalMixins, 
         Parameters
         ----------
         time_horizon : int
-            Time horizon in years.
+            Time horizon in years after the building's built year.
         time_step : int or float
             Time step of the record. The same time step is used for both for integration and for reporting.
 
@@ -784,14 +785,25 @@ class Building (TemplateModels, DataMixins, EndOfLifeMixins, OperationalMixins, 
         """
         all_emissions = self.get_product_emissions(objs=True) + \
                         self.get_transportation_emissions(objs=True) + \
-                        [self.get_construction_emissions()] + \
+                        self.get_construction_emissions(objs=True) + \
                         self.get_eol_emissions(lc_stage=None, objs=True) + \
                         self.get_replacement_emissions(objs=True) + \
                         self.get_operational_emissions(objs=True) 
-                        
+
+        record_start_year = self.get_built_year()
+        record_end_year = record_start_year + time_horizon
+        if config["setup"]["impacts"]["BIOMASS_GROWTH_MODEL_TEMPORALITY"] == "Growth":
+            profile_starts = []
+            for emission in all_emissions:
+                temporal_profile = emission.get_temporal_emission_profile()
+                if temporal_profile is not None and temporal_profile.get_start() is not None:
+                    profile_starts.append(temporal_profile.get_start())
+            if profile_starts:
+                record_start_year = min(record_start_year, min(profile_starts))
+
         return DynamicRadiativeForcingRecord.from_emissions(all_emissions, 
-                                                           self.get_built_year(), 
-                                                           time_horizon, 
+                                                           record_start_year,
+                                                           record_end_year - record_start_year,
                                                            time_step)
 
 
