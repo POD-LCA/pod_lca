@@ -42,6 +42,9 @@ class ConstructionMixins:
                                                            unit=energy_use_unit, 
                                                            year=self.get_built_year(),
                                                            add_records_to_model=False)
+        self.construction_energy_product.get_emissions().set_temporal_emission_profile(
+            UniformEmissionProfile.unit_pulse(at=self.get_built_year())
+        )
 
         return self
     
@@ -108,14 +111,14 @@ class ConstructionMixins:
         for assembly in self.get_assemblies():
             for material in assembly.get_materials():
                 if objs:
-                    emissions.append(material.get_construction_emissions())
+                    emissions.extend(material.get_construction_emissions_records())
                 else:
                     emissions += material.get_construction_emissions()
 
         # building level emission
         if self.construction_energy_product:
             if objs:
-                emissions.append(material.get_construction_emissions())
+                emissions.append(self.construction_energy_product.get_emissions())
             else:
                 emissions += self.construction_energy_product.get_emissions()
 
