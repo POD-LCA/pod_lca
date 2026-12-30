@@ -279,9 +279,7 @@ class ExponentDecayEmissionProfile(TemporalEmissionProfiles, ExponentDecay):
             Name of the data distribution.
         """
         decay_rate = log(2) / half_life
-        expon = super().from_params(start, decay_rate, name)
-        expon.set_start(start)
-
+        expon = cls.from_decay_rate(start, decay_rate, name)
         return expon
 
     @classmethod
@@ -299,6 +297,7 @@ class ExponentDecayEmissionProfile(TemporalEmissionProfiles, ExponentDecay):
         """
         expon = super().from_params(start, decay_rate, name)
         expon.set_start(start)
+        expon.decay_rate = decay_rate
 
         return expon
 
@@ -330,8 +329,7 @@ class ExponentDecayEmissionProfile(TemporalEmissionProfiles, ExponentDecay):
         )
 
         if optim_decay_rate_result.success:
-            expon = cls.from_params(start, optim_decay_rate_result.x, name)
-            expon.set_start(start)
+            expon = cls.from_decay_rate(start, optim_decay_rate_result.x, name)
             expon.set_duration(range)
 
             return expon

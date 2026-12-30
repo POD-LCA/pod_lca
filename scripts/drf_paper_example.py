@@ -217,6 +217,8 @@ emission_data = ArrayMethods.objects_to_dataframe(
                 'N2O', 
                 'temporal_emission_profile.dist_name',
                 'temporal_emission_profile.start',
+                'temporal_emission_profile.duration',
+                'temporal_emission_profile.decay_rate',
                 'parent.name',
                 'parent.life_cycle_stage'])
 

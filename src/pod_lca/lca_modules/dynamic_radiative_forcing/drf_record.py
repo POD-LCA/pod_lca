@@ -717,10 +717,13 @@ class DynamicRadiativeForcingRecord:
         else:
             raise ValueError("Plot type is not recognized.")
 
-        x_start = self.get_start_year()
-        x_end = x_start + self.get_time_horizon()
+        x_start = int(self.get_start_year())
+        x_end = int(x_start + self.get_time_horizon())
         graph.get_plot().set_xlim(x_start, x_end)
-        graph.get_plot().set_xticks(range(x_start, x_end, plot_time_step))
+        x_ticks = list(range(x_start, x_end, plot_time_step))
+        if x_end not in x_ticks:
+            x_ticks.append(x_end)
+        graph.get_plot().set_xticks(x_ticks)
         graph.show()
 
     def save(self, file_path, emission_intensity=True, concentration=True, irf=True, crf=True, crf_ref=True, dGWP=True, AGTP=True):
