@@ -50,6 +50,11 @@ setup:
     BIOMASS_GROWTH_MODEL_TEMPORALITY: Regrowth # Options: Growth, Pulse, Regrowth
   drf:
     IPCC_REPORT_VERSION: AR5
+    BIOGENIC_CH4_GWP_CHARACTERIZATION_FACTORS:
+      AR4: 25.0
+      AR5: 30.0
+      AR6: 29.8
+    DEFAULT_BIOGENIC_CARBON_LANDFILL_DECAY_RATE: 0.11
   operational:
     EPLUS_VERSION: '25.1.0' # Version of Energy + used in this release of POD_LCA
     TERRAIN: 'city'

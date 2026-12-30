@@ -4,8 +4,15 @@ __license__ = "Modified BSD License"
 __email__ = "kiun@uw.edu"
 __version__ = "0.1.0"
 
+from math import isnan
+
 from ..impacts import Impacts
 from ..impacts import Emissions
+from ..impacts import ExponentDecayEmissionProfile
+from ..impacts import UniformEmissionProfile
+from ...units import KG_CARBON_DIOXIDE
+from ...utilities import DataImporter
+from ...utilities import config
 
 
 class WasteProcess:
@@ -33,6 +40,8 @@ class WasteProcess:
         Unit impacts of the process.
     unit_emissions :  ~pod_lca.impacts.Emissions
         Unit emissions of the process.
+    unit_biogenic_emissions : ~pod_lca.impacts.Emissions
+        Stored-biogenic-carbon emissions of the process.
     location : ~pod_lca.location.Location
         Location where the process occurs.
     transporation_leg : ~pod_lca.transportation.TransportationLeg
@@ -52,6 +61,7 @@ class WasteProcess:
         self.life_cycle_stage = None
         self.unit_impacts = Impacts.from_parent(self)
         self.unit_emissions = Emissions.from_parent(self)
+        self.unit_biogenic_emissions = Emissions.from_parent(self)
         self.location = None
         self.transporation_leg = None
         self.linked_to = None
@@ -317,6 +327,17 @@ class WasteProcess:
         self.update_unit_inventories()
         return self.unit_emissions
 
+    def get_unit_biogenic_emissions(self):
+        """Get stored-biogenic-carbon emissions of the waste process.
+
+        Returns
+        -------
+        ~pod_lca.impacts.Emissions
+            Unit emissions attributable to stored biogenic carbon.
+        """
+        self.update_unit_inventories()
+        return self.unit_biogenic_emissions
+
     def get_linked_process(self, to=True):
         """Get the linked process to the current process.
 
@@ -364,8 +385,94 @@ class WasteProcess:
         impacts = {key: database_entry[key] * conversion_factor for key in self.unit_impacts.record_attr_dict}
         emissions = {key: database_entry[key] * conversion_factor for key in self.unit_emissions.record_attr_dict}
 
+        biogenic_emissions = {"CO2": 0.0, "CH4": 0.0}
+        if life_cycle_stage in ["C3", "C4"]:
+            waste = self.get_parent()
+            material = waste.get_parent()
+            waste_qty = waste.get_qty()
+            stored_biogenic_co2 = material.get_carbon_storage().get_biogenic_carbon_storage_qty(
+                KG_CARBON_DIOXIDE
+            )
+
+            if waste_qty:
+                co2_emission_percentage = database_entry[
+                    "% stored bioC emitted as CO2"
+                ]
+                ch4_emission_percentage = database_entry[
+                    "% stored bioC emitted as CH4"
+                ]
+                co2_fraction = (
+                    0.0
+                    if co2_emission_percentage == "---"
+                    else float(co2_emission_percentage.rstrip("%")) / 100
+                )
+                ch4_fraction = (
+                    0.0
+                    if ch4_emission_percentage == "---"
+                    else float(ch4_emission_percentage.rstrip("%")) / 100
+                )
+                molecular_weights = DataImporter.json_to_dict(
+                    config["file_paths"]["drf"]["MOLECULER_WEIGHT"]
+                )
+                biogenic_emissions["CO2"] = stored_biogenic_co2 * co2_fraction / waste_qty
+                biogenic_emissions["CH4"] = (
+                    stored_biogenic_co2
+                    * ch4_fraction
+                    * molecular_weights["CH4"]
+                    / molecular_weights["CO2"]
+                    / waste_qty
+                )
+
+            ipcc_report_version = config["setup"]["drf"]["IPCC_REPORT_VERSION"]
+            ch4_gwp_characterization_factors = config["setup"]["drf"][
+                "BIOGENIC_CH4_GWP_CHARACTERIZATION_FACTORS"
+            ]
+            try:
+                ch4_gwp_characterization_factor = (
+                    ch4_gwp_characterization_factors[ipcc_report_version]
+                )
+            except KeyError as error:
+                raise ValueError(
+                    f"IPCC report version '{ipcc_report_version}' is not recognized."
+                ) from error
+
+            biogenic_gwp = (
+                biogenic_emissions["CO2"] * 1.0
+                + biogenic_emissions["CH4"] * ch4_gwp_characterization_factor
+            )
+            base_gwp = impacts["GWP"]
+            if isnan(base_gwp):
+                base_gwp = sum(
+                    0.0 if isnan(impacts[category]) else impacts[category]
+                    for category in ("GWP_fossil", "GWP_biogenic", "GWP_luluc")
+                )
+            impacts["GWP"] = base_gwp + biogenic_gwp
+            impacts["GWP_biogenic"] = (
+                0.0 if isnan(impacts["GWP_biogenic"]) else impacts["GWP_biogenic"]
+            ) + biogenic_gwp
+
         self.unit_impacts.update_qty(impacts)
         self.unit_emissions.update_qty(emissions)
+        self.unit_biogenic_emissions.clear_qty()
+        self.unit_biogenic_emissions.update_qty(biogenic_emissions)
+        if any(biogenic_emissions.values()):
+            profile_name = database_entry["Biogenic C temporal emission profile"]
+            emission_start_year = self.get_parent().get_production_year()
+            if profile_name == "Pulse":
+                profile = UniformEmissionProfile.unit_pulse(at=emission_start_year)
+            elif profile_name == "Exponential decay":
+                profile = ExponentDecayEmissionProfile.from_decay_rate(
+                    start=emission_start_year,
+                    decay_rate=config["setup"]["drf"][
+                        "DEFAULT_BIOGENIC_CARBON_LANDFILL_DECAY_RATE"
+                    ],
+                )
+            else:
+                raise ValueError(
+                    f"Biogenic carbon temporal emission profile '{profile_name}' "
+                    f"is not recognized for {process}, {material}, {life_cycle_stage}."
+                )
+            self.unit_biogenic_emissions.set_temporal_emission_profile(profile)
 
 
 if __name__ == "__main__":

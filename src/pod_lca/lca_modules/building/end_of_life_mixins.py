@@ -52,7 +52,15 @@ class EndOfLifeMixins:
             eol_impact_database.set_primary_key(primary_key)
             eol_impact_database.set_process_key(process_key)
             eol_impact_database.set_life_cycle_stage_key(lc_stage_key)
-            eol_impact_database.set_data(file_path)
+            eol_impact_database.set_data(
+                file_path,
+                impact_headers_map={"GWP-fossil": "GWP_fossil"},
+                additional_headers={
+                    "% stored bioC emitted as CO2": str,
+                    "% stored bioC emitted as CH4": str,
+                    "Biogenic C temporal emission profile": str,
+                },
+            )
 
             self.eol_impact_database = eol_impact_database
 

@@ -5,6 +5,7 @@ __email__ = "kiun@uw.edu"
 __version__ = "0.1.0"
 
 from math import isnan
+from copy import copy
 
 from . import DemolitionProcess
 from . import WasteProcess
@@ -45,6 +46,8 @@ class Waste(Product):
         self.process_mix = None
         self.impacts = {"C1": [], "C2": [], "C3": [], "C4": [], "D": []}
         self.emissions = {"C1": [], "C2": [], "C3": [], "C4": [], "D": []}
+        self.fossil_emissions = {"C1": [], "C2": [], "C3": [], "C4": [], "D": []}
+        self.biogenic_emissions = {"C1": [], "C2": [], "C3": [], "C4": [], "D": []}
         self.bio_based = True
 
         # cache
@@ -292,12 +295,16 @@ class Waste(Product):
         """
         self.production_year = year
 
+        biogenic_records = {
+            id(emission) for emission in self.get_biogenic_emissions()
+        }
         for emission_lst in self.get_emissions().values():
             if isinstance(emission_lst, Emissions):
                 emission_lst = [emission_lst]
             for emission in emission_lst:
-                pulse = UniformEmissionProfile.unit_pulse(at=year)
-                emission.set_temporal_emission_profile(pulse)
+                if id(emission) not in biogenic_records:
+                    pulse = UniformEmissionProfile.unit_pulse(at=year)
+                    emission.set_temporal_emission_profile(pulse)
 
         return self
 
@@ -429,6 +436,26 @@ class Waste(Product):
             return self.impacts.values()
         else:
             return self.impacts[lc_stage]
+
+    def get_fossil_emissions(self, lc_stage=None):
+        """Get separate fossil end-of-life emissions records."""
+        self.update_inventory_records()
+        if lc_stage is None:
+            records = []
+            for stage_records in self.fossil_emissions.values():
+                records.extend(stage_records)
+            return records
+        return self.fossil_emissions[lc_stage]
+
+    def get_biogenic_emissions(self, lc_stage=None):
+        """Get separate biogenic end-of-life emissions records."""
+        self.update_inventory_records()
+        if lc_stage is None:
+            records = []
+            for stage_records in self.biogenic_emissions.values():
+                records.extend(stage_records)
+            return records
+        return self.biogenic_emissions[lc_stage]
         
     # ================================
     # Methods
@@ -447,10 +474,15 @@ class Waste(Product):
                 emissions = self.emissions
                 for key in emissions.keys():
                     emissions[key] = []
+                for key in self.fossil_emissions.keys():
+                    self.fossil_emissions[key] = []
+                    self.biogenic_emissions[key] = []
 
                 # C1 impacts
                 impacts["C1"].append(self.demolition_process.get_impacts())
-                emissions["C1"].append(self.demolition_process.get_emissions())
+                demolition_emissions = self.demolition_process.get_emissions()
+                emissions["C1"].append(demolition_emissions)
+                self.fossil_emissions["C1"].append(demolition_emissions)
 
                 for process in self.get_waste_processes():
                     # C3-C4 impacts
@@ -458,11 +490,38 @@ class Waste(Product):
                     process_emission = process.get_unit_emissions() * process.get_qty()
                     impacts[process.get_life_cycle_stage()].append(process_impact)
                     emissions[process.get_life_cycle_stage()].append(process_emission)
+                    self.fossil_emissions[process.get_life_cycle_stage()].append(
+                        process_emission
+                    )
+
+                    biogenic_emission = (
+                        process.get_unit_biogenic_emissions() * process.get_qty()
+                    )
+                    for gas in ("CO2", "CH4"):
+                        quantity = biogenic_emission.get_record(gas)
+                        if quantity:
+                            emission = Emissions.from_parent(biogenic_emission.get_parent())
+                            emission.update_qty({gas: quantity})
+                            profile = biogenic_emission.get_temporal_emission_profile()
+                            if profile is not None:
+                                emission.set_temporal_emission_profile(copy(profile))
+                            elif self.get_production_year() is not None:
+                                emission.set_temporal_emission_profile(
+                                    UniformEmissionProfile.unit_pulse(
+                                        at=self.get_production_year()
+                                    )
+                                )
+                            emissions[process.get_life_cycle_stage()].append(emission)
+                            self.biogenic_emissions[
+                                process.get_life_cycle_stage()
+                            ].append(emission)
 
                     if process.get_transportation_leg() is not None:
                         # C2 impacts
                         impacts["C2"].append(process.get_transportation_leg().get_impacts())
-                        emissions["C2"].append(process.get_transportation_leg().get_emissions())
+                        transportation_emissions = process.get_transportation_leg().get_emissions()
+                        emissions["C2"].append(transportation_emissions)
+                        self.fossil_emissions["C2"].append(transportation_emissions)
 
                 self.set_production_year(self.get_production_year())
 
