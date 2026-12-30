@@ -38,11 +38,22 @@ class ProductScopeMixins:
             impact_database.set_variability_key('Value')
             impact_database.set_geography_key('Geography')
             impact_database.set_data(file_path,
+                                     impact_headers_map={
+                                         'GWP-fossil (AR5) [kg CO2 eq/declared unit]': 'GWP_fossil',
+                                         'GWP-biogenic (AR5) [kg CO2 eq/declared unit]': 'GWP_biogenic',
+                                         'GWP-luluc (AR5) [kg CO2 eq/declared unit]': 'GWP_luluc',
+                                     },
                                      density_headers = [
                                          'Density',
                                          'Density unit'
                                      ],
                                      additional_headers={
+                                         config["setup"]["impacts"]["BIOGENIC_CARBON_STORAGE_POTENTIAL_DATABASE_HEADER"]: str,
+                                         config["setup"]["impacts"]["BIOGENIC_CARBON_STORAGE_PERCENTAGE_DATABASE_HEADER"]: float,
+                                         config["setup"]["impacts"]["BIOGENIC_MATERIAL_MOISTURE_CONTENT_DATABASE_HEADER"]: float,
+                                         config["setup"]["impacts"]["BIOGENIC_MATERIAL_GROWTH_MODEL_DATABASE_HEADER"]: str,
+                                         config["setup"]["impacts"]["BIOGENIC_MATERIAL_ROTATION_PERIOD_DATABASE_HEADER"]: float,
+                                         config["setup"]["impacts"]["ACCELERATED_CARBONATION_POTENTIAL_DATABASE_HEADER"]: str,
                                          'sctg code': 'category',
                                          'eol material': 'category',
                                          'waste_rate_category':'category',
@@ -104,9 +115,9 @@ class ProductScopeMixins:
             materials = assembly.get_materials()
             for material in materials:
                 if objs:
-                    impacts.append(material.get_impacts())
+                    impacts.append(material.get_product_impacts())
                 else:
-                    impacts += material.get_impacts()
+                    impacts += material.get_product_impacts()
 
         return impacts
 
@@ -127,10 +138,12 @@ class ProductScopeMixins:
         emissions = [] if objs else Emissions.from_parent(self)
         for assembly in self.get_assemblies():
             for material in assembly.get_materials():
+                material_emissions = material.get_product_emissions(objs=True)
                 if objs:
-                    emissions.append(material.get_emissions())
+                    emissions.extend(material_emissions)
                 else:
-                    emissions += material.get_emissions()
+                    for emission in material_emissions:
+                        emissions += emission
 
         return emissions
 

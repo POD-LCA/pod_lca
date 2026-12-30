@@ -134,13 +134,23 @@ class ImpactsDatabase:
         """
         # map headers
         mapped_headers = []
+        headers_map_names = {
+            "impacts": "impact_headers_map",
+            "emissions": "emission_headers_map",
+            "carbon_storage": "carbon_storage_headers_map",
+        }
         for data_type, DATA_HEADERS_DICT in self.__class__.DATA_IMPORTS.items():
-            map_name = data_type[:-1] + "_headers_map"
-            if map_name in kwargs:  # remove 's' at the end of data type
+            map_name = headers_map_names[data_type]
+            if map_name in kwargs:
                 for cat, mapped_cat in kwargs[map_name].items():
                     if mapped_cat not in DATA_HEADERS_DICT:
                         raise KeyError(f"{cat} {data_type} not recognized.")
-                mapped_headers.extend(list(kwargs[map_name].keys()))
+                mapped_headers.extend(
+                    header for header in DATA_HEADERS_DICT if header not in mapped_headers
+                )
+                mapped_headers.extend(
+                    header for header in kwargs[map_name] if header not in mapped_headers
+                )
             else:
                 mapped_headers.extend(list(DATA_HEADERS_DICT.keys()))
 
@@ -158,6 +168,10 @@ class ImpactsDatabase:
                 raise ValueError("Density headers should be a list of two; density value, and the units respectively.")
 
         data_type_mapping = dict(zip(data_headers, data_types))
+        for map_name in headers_map_names.values():
+            for source_header, category in kwargs.get(map_name, {}).items():
+                data_type_mapping[category] = data_type_mapping[source_header]
+
         if "additional_headers" in kwargs:
             if isinstance(kwargs["additional_headers"], dict):
                 data_headers = data_headers + list(kwargs["additional_headers"].keys())
