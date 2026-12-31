@@ -56,6 +56,7 @@ class StatisticalStructure(BuildingStructure):
                     qty=quantity,
                     material_database_entry=mat_type_podlca,
                 )
+                building_material.set_omniclass_element(omniclass_element)
 
                 structural_element_obj.add_material(building_material)
 
