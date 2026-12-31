@@ -688,13 +688,13 @@ class Building (TemplateModels, DataMixins, EndOfLifeMixins, OperationalMixins, 
          
         Parameters
         ----------
-        scope : {'all', 'product', 'transportation', 'construction', 'replacement', 'operational energy', 'end of life'}
+        scope : {'all', 'product', 'transportation', 'construction', 'use', 'replacement', 'operational energy', 'end of life'}
             Scope of impacts
             - 'all': from A-C
             - 'product': from A1-A3
             - 'transportation': A4
             - 'construction': A5
-            - 'use': from B1-B7
+            - 'use': B1 mineral carbonation
             - 'end of life': C1-C4
         lc_stage: {'C1', 'C2', 'C3', 'C4', None}
             Life cycle stage for which the impacts to be calculated. 
@@ -709,14 +709,17 @@ class Building (TemplateModels, DataMixins, EndOfLifeMixins, OperationalMixins, 
         # TODO: use cache with each part to avoid redoing calculations ---  same for emissions
         if scope == 'all':
             return (self.get_product_impacts(objs) + self.get_transportation_impacts(objs)
-                    + self.get_construction_impacts(objs) + self.get_replacement_impacts(objs)
-                    + self.get_operational_impacts('total', objs) + self.get_eol_impacts(lc_stage))
+                    + self.get_construction_impacts(objs) + self.get_use_impacts(objs)
+                    + self.get_replacement_impacts(objs)
+                    + self.get_operational_impacts('total', objs) + self.get_eol_impacts(lc_stage, objs))
         elif scope == 'product':
             return self.get_product_impacts(objs)
         elif scope == 'transportation':
             return self.get_transportation_impacts(objs)
         elif scope == 'construction':
             return self.get_construction_impacts(objs)
+        elif scope == 'use':
+            return self.get_use_impacts(objs)
         elif scope == 'replacement':
             return self.get_replacement_impacts(objs)
         elif scope == 'operational energy':
@@ -731,13 +734,13 @@ class Building (TemplateModels, DataMixins, EndOfLifeMixins, OperationalMixins, 
          
         Parameters
         ----------
-        scope : {'all', 'product', 'transportation', 'construction', 'replacement', 'operational energy', 'end of life'}
+        scope : {'all', 'product', 'transportation', 'construction', 'use', 'replacement', 'operational energy', 'end of life'}
             Scope of impacts
             - 'all': from A-C
             - 'product': from A1-A3
             - 'transportation: A4
             - 'construction': A5
-            - 'use': from B1-B7
+            - 'use': B1 mineral carbonation
             - 'end of life': C1-C4
         lc_stage: {'C1', 'C2', 'C3', 'C4', None}
             Life cycle stage for which the impacts to be calculated. 
@@ -751,7 +754,8 @@ class Building (TemplateModels, DataMixins, EndOfLifeMixins, OperationalMixins, 
         """
         if scope == 'all':
             return (self.get_product_emissions(objs) + self.get_transportation_emissions(objs)
-                    + self.get_construction_emissions(objs) + self.get_replacement_emissions(objs)
+                    + self.get_construction_emissions(objs) + self.get_use_emissions(objs)
+                    + self.get_replacement_emissions(objs)
                     + self.get_operational_emissions('total', objs) + self.get_eol_emissions(lc_stage, objs))
         elif scope == 'product':
             return self.get_product_emissions(objs)
@@ -759,6 +763,8 @@ class Building (TemplateModels, DataMixins, EndOfLifeMixins, OperationalMixins, 
             return self.get_transportation_emissions(objs)
         elif scope == 'construction':
             return self.get_construction_emissions(objs)
+        elif scope == 'use':
+            return self.get_use_emissions(objs)
         elif scope == 'replacement':
             return self.get_replacement_emissions(objs)
         elif scope == 'operational energy':
@@ -787,6 +793,7 @@ class Building (TemplateModels, DataMixins, EndOfLifeMixins, OperationalMixins, 
                         self.get_transportation_emissions(objs=True) + \
                         self.get_construction_emissions(objs=True) + \
                         self.get_eol_emissions(lc_stage=None, objs=True) + \
+                        self.get_use_emissions(objs=True) + \
                         self.get_replacement_emissions(objs=True) + \
                         self.get_operational_emissions(objs=True) 
 

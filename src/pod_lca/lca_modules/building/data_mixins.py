@@ -36,7 +36,7 @@ class DataMixins:
             assembly_names = set([assembly.get_name() for assembly in self.get_assemblies()])
 
         if lc_stages is None:
-            lc_stages = ["A1-A3", "A4", "A5", "B4", "C1-C4"]
+            lc_stages = ["A1-A3", "A4", "A5", "B1", "B4", "C1-C4"]
             
         results = {lc_stage: {} for lc_stage in lc_stages}
 
@@ -65,6 +65,16 @@ class DataMixins:
                     if "C1-C4" in lc_stages:
                         results["C1-C4"][assembly_name] += material.get_eol_impacts().get_record(impact_cat)
 
+        if "B1" in lc_stages:
+            for impact in self.get_use_impacts(objs=True):
+                material = impact.get_parent()
+                assembly = material.get_parent()
+                if assembly is None or assembly.get_name() not in results["B1"]:
+                    continue
+                if material_names is not None and material.get_name() not in material_names:
+                    continue
+                results["B1"][assembly.get_name()] += impact.get_record(impact_cat)
+        # TODO: fix to use same format as other stages above
 
         if as_df:
             impact_unit = config["setup"]["INVENTORY_ITEMS"]["IMPACT_CATEGORIES"][impact_cat]
