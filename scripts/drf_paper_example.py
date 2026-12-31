@@ -232,7 +232,7 @@ drf_record.plot('cumulative radiative forcing')
 
 graph = BarChart.from_plotter(MatplotlibPlotter)
 graph.draw(b.get_impact_totals(impact_cat='GWP',
-                               lc_stages=["A1-A3", "A5", "C1-C4"], #"A1-A3", "A4", "A5", "B4", "C1-C4"
+                               lc_stages=["A1-A3", "A5", "B1", "C1-C4"],
                                as_df=False), 
            "Environmental impacts of Building assemblies by life cycle stage.", 
            "Life cycle stage", 
