@@ -166,6 +166,7 @@ file_paths:
     STEEL_STUD_DESIGN_TABLE: data/buildings_ _steel-stud-sizing.csv
   carbon:
     BIO_MATERIAL_DATA: data\\carbon_podlca_bio-material-data.csv
+    MINERAL_CARBONATION_BUILDING_GEOMETRY: data/podlca_mineralcarbonation-properties_buildings-geometry-exposure.csv
 Keys and Credentials:
   material screening tool: cG9kbGNhbWF0bWFzdGVy
 
