@@ -1,0 +1,13 @@
+Assembly Python Class,omniclass,Default Exposure class,SA:V ratio,Minimum dimension (in.)
+GenericElement,Shell - Superstructure,"Indoor, with cover",8,10
+GenericElement,Substructure,In ground,3,48
+Floor,N/A,"Indoor, with cover",15,6
+Ceiling,N/A,"Indoor, with cover",15,6
+FramedWall,N/A,"Indoor, with cover",15,6
+"Exterior Floors, Walls",N/A,"Outdoor, exposed to rain",15,6
+Foundation,N/A,In ground,3,48
+Beam,N/A,"Outdoor, exposed to rain",8,10
+Column,N/A,"Outdoor, exposed to rain",3,48
+Slab,N/A,"Outdoor, exposed to rain",15,6
+Wall,N/A,"Outdoor, exposed to rain",8,10
+RoofStructure,N/A,"Outdoor, exposed to rain",8,10
